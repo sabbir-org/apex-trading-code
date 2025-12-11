@@ -1,0 +1,9 @@
+node_modules
+release
+dist
+out
+.env
+.DS_Store
+.eslintcache
+config.json
+*.log*

@@ -1,0 +1,9 @@
+.spin {
+  animation: spin .5s linear infinite;
+}
+
+@keyframes spin {
+  100% {
+    rotate: 360deg;
+  }
+}
