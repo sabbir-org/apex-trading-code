@@ -31,8 +31,6 @@ const AddProduct = () => {
       name: data.name,
       category: data.category,
       brand: data.brand,
-      stockLast: 0,
-      costLast: 0,
       stock: 0,
       cost: 0,
       size: data.size || "",

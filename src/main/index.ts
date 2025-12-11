@@ -40,7 +40,7 @@ function createWindow(): void {
 
     width: is.dev ? 1600 : 1500,
     minWidth: 475,
-    height: 900,
+    height: 1000,
     minHeight: 475,
     resizable: true,
     maximizable: true,

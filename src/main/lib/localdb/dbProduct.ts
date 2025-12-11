@@ -32,30 +32,28 @@ export async function updateProductField(id: string, key: string, value: string)
   }
 }
 
-export async function restock(data: TProduct) {
+export async function restock(data: { id: string; quantity: number; rate: number }) {
   try {
     await update((table) => {
       const product = table.products.find((eachProd) => eachProd.id === data.id);
 
       if (product) {
-        const { costLast, cost, stockLast, stock } = product;
+        const calcCost = data.rate * data.quantity;
 
-        const dataCost = data.rate * data.quantity;
-        let latestRate = 0;
-
+        if (data.quantity +)
         if (product.quantity === 0) {
-          product.stockLast = 0;
-          product.costLast = 0;
-          latestRate = data.rate;
+          product.cost = calcCost;
+          product.stock = data.quantity;
+          product.rate = data.rate;
+          product.quantity += data.quantity;
         } else {
-          product.stockLast += stock;
-          product.costLast += cost;
-          latestRate = (costLast + cost + dataCost) / (stockLast + stock + data.quantity);
+          product.cost += calcCost;
+          product.stock += data.quantity;
+
+          const latestRate = product.cost / product.stock;
+          product.rate = Number(latestRate.toFixed(2));
+          product.quantity += data.quantity;
         }
-        product.stock = data.quantity;
-        product.cost = dataCost;
-        product.rate = Number(latestRate.toFixed(2));
-        product.quantity += data.quantity;
       }
     });
     return { success: true, message: "Product restocked" };
@@ -64,7 +62,10 @@ export async function restock(data: TProduct) {
     return { success: false, message: "Failed to restock" };
   }
 }
-
+/**
+ * used by
+ * 1. trash sale from dbSale
+ */
 export async function increaseQuantity(data: TSaleProduct) {
   try {
     await update((table) => {
@@ -77,6 +78,9 @@ export async function increaseQuantity(data: TSaleProduct) {
   }
 }
 
+/**
+ * not used
+ */
 export async function reduceQuantity(data: TSaleProduct | TPurchaseProduct) {
   try {
     await update((table) => {

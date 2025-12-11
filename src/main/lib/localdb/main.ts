@@ -22,7 +22,6 @@ type Database = {
   purchases: TPurchase[];
   expense: TExpense[];
   collection: TCollection[];
-  stats?: TStats;
   meta: TMeta;
 };
 

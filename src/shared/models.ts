@@ -3,8 +3,6 @@ export type TProduct = {
   name: string;
   category: string;
   brand: string;
-  stockLast: number;
-  costLast: number;
   stock: number;
   cost: number;
   rate: number;

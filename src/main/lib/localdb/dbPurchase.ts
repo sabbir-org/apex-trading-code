@@ -26,23 +26,17 @@ export async function updatePurchase(purchase: TPurchase) {
           const product = table.products.find((eachProd) => eachProd.id === purProd.productId);
 
           if (product) {
-            const { costLast, cost, stockLast, stock } = product;
-
-            const purProdCost = purProd.rate * purProd.quantity;
+            const calcCost = purProd.rate * purProd.quantity;
             let latestRate = 0;
 
             if (product.quantity === 0) {
-              product.costLast = 0;
-              product.stockLast = 0;
               latestRate = purProd.rate;
             } else {
-              product.stockLast += stock;
-              product.costLast += cost;
-              latestRate = (costLast + cost + purProdCost) / (stockLast + stock + purProd.quantity);
+              latestRate = product.cost / product.stock;
             }
 
-            product.stock = purProd.quantity;
-            product.cost = purProdCost;
+            product.cost += calcCost;
+            product.stock += purProd.quantity;
             product.rate = Number(latestRate.toFixed(2));
             product.quantity += purProd.quantity;
           }

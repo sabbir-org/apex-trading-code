@@ -253,7 +253,6 @@ const NewPurchase = () => {
               {...register("desc")}
             />
           </div>
-
           <button
             type="submit"
             className={`mt-2 h-8 cursor-pointer rounded border border-blue-400 px-4 text-blue-600`}
