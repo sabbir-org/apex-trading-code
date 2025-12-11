@@ -19,8 +19,8 @@ export const useCloudStore = create<State>((set) => ({
   syncFile: async () => {
     set({ loading: true, error: null });
     try {
-      // const veriRes = await window.context.verify();
-      const veriRes = { success: false, message: "on dev mode", data: null };
+      const veriRes = await window.context.verify();
+      // const veriRes = { success: false, message: "on dev mode", data: null };
 
       if (!veriRes.success) {
         set({ loading: false });

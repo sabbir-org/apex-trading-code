@@ -6,7 +6,6 @@ import {
   TProduct,
   TPurchase,
   TSale,
-  TStats,
   TSupplier
 } from "@shared/models";
 import fs from "fs-extra";

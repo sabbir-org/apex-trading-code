@@ -87,6 +87,10 @@ function createWindow(): void {
   });
 
   is.dev && mainWindow.webContents.openDevTools({ mode: "right" });
+
+  /**
+   * auto launch setup
+   */
 }
 
 // ---------------- Dev Mode Fake Update Simulator ----------------

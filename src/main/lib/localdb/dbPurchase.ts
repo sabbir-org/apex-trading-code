@@ -22,24 +22,23 @@ export async function updatePurchase(purchase: TPurchase) {
          * recalculate rate
          */
 
-        purchase.products.map((purProd) => {
-          const product = table.products.find((eachProd) => eachProd.id === purProd.productId);
+        purchase.products.map((purData) => {
+          const product = table.products.find((eachProd) => eachProd.id === purData.productId);
 
-          if (product) {
-            const calcCost = purProd.rate * purProd.quantity;
-            let latestRate = 0;
+          if (!product) return;
 
-            if (product.quantity === 0) {
-              latestRate = purProd.rate;
-            } else {
-              latestRate = product.cost / product.stock;
-            }
+          const calcCost = purData.rate * purData.quantity;
 
+          if (product.quantity <= 0) {
+            product.cost = calcCost;
+            product.stock = purData.quantity;
+          } else {
             product.cost += calcCost;
-            product.stock += purProd.quantity;
-            product.rate = Number(latestRate.toFixed(2));
-            product.quantity += purProd.quantity;
+            product.stock += purData.quantity;
           }
+
+          product.quantity += purData.quantity;
+          product.rate = Math.floor(product.cost / product.stock);
         });
 
         /**

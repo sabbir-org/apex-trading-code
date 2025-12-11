@@ -37,24 +37,22 @@ export async function restock(data: { id: string; quantity: number; rate: number
     await update((table) => {
       const product = table.products.find((eachProd) => eachProd.id === data.id);
 
-      if (product) {
-        const calcCost = data.rate * data.quantity;
+      if (!product) return;
 
-        if (data.quantity +)
-        if (product.quantity === 0) {
+      const calcCost = data.rate * data.quantity;
+
+      if (data.quantity >= 0) {
+        if (product.quantity <= 0) {
           product.cost = calcCost;
           product.stock = data.quantity;
-          product.rate = data.rate;
-          product.quantity += data.quantity;
         } else {
           product.cost += calcCost;
           product.stock += data.quantity;
-
-          const latestRate = product.cost / product.stock;
-          product.rate = Number(latestRate.toFixed(2));
-          product.quantity += data.quantity;
         }
       }
+      
+      product.quantity += data.quantity;
+      product.rate = Math.floor(product.cost / product.stock);
     });
     return { success: true, message: "Product restocked" };
   } catch (err) {
