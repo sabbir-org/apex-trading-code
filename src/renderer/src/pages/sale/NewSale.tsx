@@ -138,12 +138,15 @@ const NewSale = () => {
           <div className={`flex flex-col gap-y-2`}>
             <label htmlFor="serial">
               Bill number{" "}
-              {formData.customer && <span className={`font-bold text-blue-600`}>*</span>}
+              {formData.customer && (
+                <span className={`font-bold text-blue-600 dark:text-blue-400`}>*</span>
+              )}
             </label>
             <input
-              className={clsx(`h-8 rounded border px-2 outline-none`, {
-                "focus:border-red-300 focus:bg-red-50/30": errors.serial,
-                "focus:border-blue-300 focus:bg-blue-50/30": !errors.serial
+              className={clsx(`h-8 rounded border px-2 outline-none dark:bg-zinc-800/100`, {
+                "focus:border-red-300 focus:bg-red-50/30 focus:dark:border-red-800": errors.serial,
+                "focus:border-blue-300 focus:bg-blue-50/30 focus:dark:border-blue-800 focus:dark:bg-zinc-800/20":
+                  !errors.serial
               })}
               type="text"
               placeholder="custom bill number"
@@ -153,9 +156,10 @@ const NewSale = () => {
           <div className={`flex flex-col gap-y-2`}>
             <label htmlFor="poNum">PO Number</label>
             <input
-              className={clsx(`h-8 rounded border px-2 outline-none`, {
-                "focus:border-red-300 focus:bg-red-50/30": errors.poNum,
-                "focus:border-blue-300 focus:bg-blue-50/30": !errors.poNum
+              className={clsx(`h-8 rounded border px-2 outline-none dark:bg-zinc-800/100`, {
+                "focus:border-red-300 focus:bg-red-50/30 focus:dark:border-red-800": errors.poNum,
+                "focus:border-blue-300 focus:bg-blue-50/30 focus:dark:border-blue-800 focus:dark:bg-zinc-800/20":
+                  !errors.poNum
               })}
               type="text"
               placeholder="enter PO number"
@@ -165,9 +169,11 @@ const NewSale = () => {
           <div className={`flex flex-col gap-y-2`}>
             <label htmlFor="chalanNum">Chalan Number</label>
             <input
-              className={clsx(`h-8 rounded border px-2 outline-none`, {
-                "focus:border-red-300 focus:bg-red-50/30": errors.chalanNum,
-                "focus:border-blue-300 focus:bg-blue-50/30": !errors.chalanNum
+              className={clsx(`h-8 rounded border px-2 outline-none dark:bg-zinc-800/100`, {
+                "focus:border-red-300 focus:bg-red-50/30 focus:dark:border-red-800":
+                  errors.chalanNum,
+                "focus:border-blue-300 focus:bg-blue-50/30 focus:dark:border-blue-800 focus:dark:bg-zinc-800/20":
+                  !errors.chalanNum
               })}
               type="text"
               placeholder="enter chalan number"
@@ -184,7 +190,7 @@ const NewSale = () => {
           <div className={`flex flex-col gap-y-2`}>
             <label htmlFor="customer">Customer</label>
             <div
-              className={`flex h-8 items-center rounded border px-2 hover:bg-zinc-100`}
+              className={`flex h-8 items-center rounded border px-2 hover:bg-zinc-100 dark:bg-zinc-800/100`}
               onClick={() =>
                 openModal(action.common.searchuser, {
                   storedUsers: customers,
@@ -198,10 +204,10 @@ const NewSale = () => {
           </div>
           <div className={`flex flex-col gap-y-2`}>
             <label htmlFor="products">
-              Products <span className={`font-bold text-blue-600`}>*</span>
+              Products <span className={`font-bold text-blue-600 dark:text-blue-400`}>*</span>
             </label>
             <div
-              className={`flex h-8 items-center rounded border px-2 hover:bg-zinc-100`}
+              className={`flex h-8 items-center rounded border px-2 hover:bg-zinc-100 dark:bg-zinc-800/100`}
               onClick={() =>
                 openModal(action.sale.cart, {
                   storedItems: products,
@@ -216,7 +222,9 @@ const NewSale = () => {
           <div className={`flex flex-col gap-y-2`}>
             <label htmlFor="paymentOption">
               Payment Option{" "}
-              {!formData.customer && <span className={`font-bold text-blue-600`}>*</span>}
+              {!formData.customer && (
+                <span className={`font-bold text-blue-600 dark:text-blue-400`}>*</span>
+              )}
             </label>
             <Options
               placeholder="payment options"
@@ -230,10 +238,14 @@ const NewSale = () => {
           <div className={`flex flex-col gap-y-2`}>
             <label htmlFor="paid">Paid</label>
             <input
-              className={clsx(`h-8 rounded border px-2 outline-none disabled:bg-zinc-100`, {
-                "focus:border-red-300 focus:bg-red-50/30": errors.paid,
-                "focus:border-blue-300 focus:bg-blue-50/30": !errors.paid
-              })}
+              className={clsx(
+                `h-8 rounded border px-2 outline-none disabled:bg-zinc-100 dark:bg-zinc-800/100 disabled:dark:bg-zinc-900`,
+                {
+                  "focus:border-red-300 focus:bg-red-50/30 focus:dark:border-red-800": errors.paid,
+                  "focus:border-blue-300 focus:bg-blue-50/30 focus:dark:border-blue-800 focus:dark:bg-zinc-800/20":
+                    !errors.paid
+                }
+              )}
               type="text"
               placeholder={formData.paid.toString()}
               disabled={!formData.customer}
@@ -248,9 +260,10 @@ const NewSale = () => {
           <div className={`flex flex-col gap-y-2`}>
             <label htmlFor="desc">Remarks</label>
             <input
-              className={clsx(`h-8 rounded border px-2 outline-none`, {
-                "focus:border-red-300 focus:bg-red-50/30": errors.desc,
-                "focus:border-blue-300 focus:bg-blue-50/30": !errors.desc
+              className={clsx(`h-8 rounded border px-2 outline-none dark:bg-zinc-800/100`, {
+                "focus:border-red-300 focus:bg-red-50/30 focus:dark:border-red-800": errors.desc,
+                "focus:border-blue-300 focus:bg-blue-50/30 focus:dark:border-blue-800 focus:dark:bg-zinc-800/20":
+                  !errors.desc
               })}
               type="text"
               placeholder="write remarks"
@@ -260,14 +273,14 @@ const NewSale = () => {
 
           <button
             type="submit"
-            className={`mt-2 h-8 cursor-pointer rounded border border-blue-400 px-4 text-blue-600`}
+            className={`mt-2 h-8 cursor-pointer rounded border border-blue-400 px-4 text-blue-600 dark:text-blue-400`}
           >
             Confirm Sale
           </button>
         </form>
 
         <ul
-          className={`mt-4 ml-4 list-disc text-sm text-zinc-400`} /**
+          className={`mt-4 ml-4 list-disc text-sm text-zinc-400 dark:text-zinc-500`} /**
       |--------------------------------------------------
       | instructions
       |--------------------------------------------------

@@ -69,7 +69,6 @@ export const useCustomerStore = create<State>((set, get) => ({
 
   getCustomerDetails: (id) => {
     if (get().customers.length === 0) return null;
-
     return get().customers.find((customer) => customer.id === id) || ({} as TCustomer);
   },
 

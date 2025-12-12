@@ -6,7 +6,11 @@ type TitleProps = {
 };
 
 const Title = ({ children, className }: TitleProps) => {
-  return <h2 className={twMerge(`text-2xl font-medium text-blue-700`, className)}>{children}</h2>;
+  return (
+    <h2 className={twMerge(`text-2xl font-medium text-blue-700 dark:text-blue-400`, className)}>
+      {children}
+    </h2>
+  );
 };
 
 type SubtitleProps = {

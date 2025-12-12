@@ -13,6 +13,7 @@ import {
 } from "./pages";
 import CustomerDetails from "./pages/customer/CustomerDetails";
 import { useExtraStore } from "./store";
+import { useThemeStore } from "./store/data/ThemeStore";
 
 function App() {
   useEffect(() => {
@@ -20,6 +21,8 @@ function App() {
       await window.context.reloadDatabase();
     })();
     useExtraStore.getState().fetchAll();
+
+    useThemeStore.getState().loadTheme();
   }, []);
 
   return (

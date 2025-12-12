@@ -1,4 +1,5 @@
 import { electronApp, is, optimizer } from "@electron-toolkit/utils";
+import AutoLaunch from "auto-launch";
 import { app, BrowserWindow, ipcMain, shell } from "electron";
 import { join } from "path";
 import icon from "../../resources/icon.png?asset";
@@ -87,13 +88,24 @@ function createWindow(): void {
   });
 
   is.dev && mainWindow.webContents.openDevTools({ mode: "right" });
-
-  /**
-   * auto launch setup
-   */
 }
 
-// ---------------- Dev Mode Fake Update Simulator ----------------
+/**
+ * auto start
+ */
+
+function autoStart() {
+  const autoLauncher = new AutoLaunch({
+    name: "MyElectronApp",
+    path: app.getPath("exe") // path to your app executable
+  });
+
+  autoLauncher.isEnabled().then((isEnabled) => {
+    if (!isEnabled) autoLauncher.enable();
+  });
+}
+
+/** ---------------- Dev Mode Fake Update Simulator ----------------  */
 function simulateDevUpdate() {
   if (!mainWindow) return;
 
@@ -120,6 +132,7 @@ function simulateDevUpdate() {
   }, 2000);
 }
 
+/** ---------------- Backup control ---------------- */
 async function periodicBackupCheck() {
   const db = await getDataBase();
   const { lastUpdated, lastBackup } = db.data.meta;
@@ -138,9 +151,8 @@ async function periodicBackupCheck() {
   }
 }
 
-// ---------------- AutoUpdater Events ----------------
+/** ---------------- AutoUpdater Events ---------------- */
 
-// Auto Updater Events
 autoUpdater.on("checking-for-update", () => {
   mainWindow.webContents.send("update-status", "Checking for update...");
 });
@@ -164,6 +176,8 @@ autoUpdater.on("download-progress", (progressObj) => {
 autoUpdater.on("update-downloaded", () => {
   mainWindow.webContents.send("update-status", "Update now");
 });
+
+/** ---------------------------- Handlers ------------------------- */
 
 app.whenReady().then(() => {
   electronApp.setAppUserModelId("com.electron");
@@ -230,6 +244,7 @@ app.whenReady().then(() => {
   ipcMain.handle("reloadDatabase", async () => await reloadDatabase());
 
   createWindow();
+  autoStart();
   // verify().catch(console.error)
 
   app.on("activate", function () {

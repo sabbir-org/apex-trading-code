@@ -7,7 +7,6 @@ interface State {
   loading: boolean;
   error: string | null;
   cart: TPurchaseProduct[];
-  getLastId: () => string;
   fetchPurchases: () => Promise<void>;
   updatePurchase: (purchase: TPurchase) => Promise<{ success: boolean }>;
   updateCart: (cart: TProduct) => void;
@@ -32,14 +31,6 @@ export const usePurchaseStore = create<State>((set, get) => ({
     }
   },
 
-  getLastId: () => {
-    try {
-      const lastId = get().purchases[get().purchases.length - 1].id;
-      return lastId;
-    } catch (err: any) {
-      return "P000";
-    }
-  },
 
   updateCart: (item) => {
     const found = get().cart.find((prod) => prod.productId === item.id);

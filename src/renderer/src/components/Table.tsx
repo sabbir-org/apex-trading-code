@@ -10,12 +10,12 @@ function Table({ className, ...props }: React.ComponentProps<"table">) {
 
 function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
   return (
-    <thead className={cn(`sticky top-0 bg-white outline outline-zinc-200`, className)} {...props} />
+    <thead className={cn(`sticky top-0 bg-white dark:bg-zinc-800 outline outline-zinc-200 dark:outline-zinc-600`, className)} {...props} />
   );
 }
 
 function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
-  return <tr className={cn(`h-9 hover:bg-zinc-50`, className)} {...props} />;
+  return <tr className={cn(`h-9 hover:bg-zinc-50 hover:dark:bg-zinc-800`, className)} {...props} />;
 }
 
 function TableHead({ className, ...props }: React.ComponentProps<"th">) {

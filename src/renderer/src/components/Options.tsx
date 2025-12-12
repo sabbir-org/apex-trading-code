@@ -1,14 +1,14 @@
-import { useMenu } from "@/hooks/useMenu"
-import { Check } from "lucide-react"
-import { Menu } from "@/components"
+import { Menu } from "@/components";
+import { useMenu } from "@/hooks/useMenu";
+import { Check } from "lucide-react";
 
 type Props = {
-  placeholder: string
-  options: string[]
-  selectedOptions: string[]
-  setSelectedOptions: any
-  label: string
-}
+  placeholder: string;
+  options: string[];
+  selectedOptions: string[];
+  setSelectedOptions: any;
+  label: string;
+};
 
 const Options: React.FC<Props> = ({
   placeholder,
@@ -17,28 +17,28 @@ const Options: React.FC<Props> = ({
   setSelectedOptions,
   label
 }) => {
-  const useMenuHook = useMenu()
+  const useMenuHook = useMenu();
 
   const handleOptionClick = (item: string) => {
     if (selectedOptions.includes(item)) {
       setSelectedOptions(
         label,
         selectedOptions.filter((option) => option !== item)
-      )
+      );
     } else {
-      setSelectedOptions(label, [...selectedOptions, item])
+      setSelectedOptions(label, [...selectedOptions, item]);
     }
-  }
+  };
 
   const handleTrigger = (e: React.MouseEvent) => {
-    useMenuHook.openMenu(label, e, { x: e.clientX, y: e.clientY })
-  }
+    useMenuHook.openMenu(label, e, { x: e.clientX, y: e.clientY });
+  };
 
   return (
     <div>
       <button
         type="button"
-        className={`h-8 w-full rounded border px-2 text-left`}
+        className={`h-8 w-full rounded border px-2 text-left dark:bg-zinc-800/100`}
         onClick={handleTrigger}
       >
         {selectedOptions.length === 0 ? (
@@ -57,7 +57,7 @@ const Options: React.FC<Props> = ({
           {options.map((option) => (
             <span
               key={option}
-              className={`flex items-center justify-between rounded px-2 py-1 hover:bg-gray-100`}
+              className={`flex items-center justify-between rounded px-2 py-1 hover:bg-gray-100 hover:dark:bg-zinc-800/20`}
               onClick={() => handleOptionClick(option)}
             >
               {option}
@@ -68,7 +68,7 @@ const Options: React.FC<Props> = ({
         </Menu>
       )}
     </div>
-  )
-}
+  );
+};
 
-export default Options
+export default Options;

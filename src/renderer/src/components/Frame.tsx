@@ -14,7 +14,6 @@ import { action } from "@/lib/constants";
 import { useCloudStore, useMiniToastStore } from "@/store";
 import {
   Anchor,
-  BanknoteArrowDown,
   Grid2x2,
   Package,
   PlusCircle,
@@ -27,6 +26,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { v4 } from "uuid";
 import icon from "../assets/icon.png";
+import DarkToggle from "./DarkToggle";
 
 const Frame = ({ children }) => {
   const { status, restartApp } = useAutoUpdate();
@@ -35,6 +35,7 @@ const Frame = ({ children }) => {
 
   return (
     <div className={`h-full`}>
+      <DarkToggle />
       <Sidebar />
       <Main>{children}</Main>
       <Toast />
@@ -44,15 +45,15 @@ const Frame = ({ children }) => {
 
       {status.includes("Update now") && (
         <Notification
-          className={`flex h-[140px] w-[400px] gap-x-2 rounded border bg-white px-4 py-6 shadow`}
+          className={`flex h-[140px] w-[400px] gap-x-2 px-4 py-6`}
         >
-          <WandSparkles className={`h-5 w-5 text-blue-600`} />
+          <WandSparkles className={`h-5 w-5 text-blue-600 dark:text-blue-400`} />
           <div>
             <h2 className={`text-base font-medium`}>A new version is available</h2>
-            <p className={`mt-1 mb-4 text-gray-600`}>Click on update to install the new version</p>
+            <p className={`mt-1 mb-4 text-gray-600 dark:text-gray-400`}>Click on update to install the new version</p>
 
             <button
-              className={`absolute right-4 bottom-4 cursor-pointer rounded bg-blue-50 px-4 py-1 font-medium text-blue-700`}
+              className={`absolute right-4 bottom-4 cursor-pointer rounded bg-blue-50 dark:bg-zinc-700 px-4 py-1 font-medium text-blue-700 dark:text-blue-500`}
               onClick={restartApp}
             >
               Update
@@ -85,14 +86,15 @@ const Sidebar = () => {
 
   return (
     <div
-      className={`fixed top-0 left-0 z-10 flex h-full w-[200px] flex-col justify-between border-r bg-white`}
+      className={`fixed top-0 left-0 z-10 flex h-full w-[200px] flex-col justify-between border-r bg-white dark:bg-zinc-800`}
     >
       <div className={`p-4`}>
         <nav
-          className={`mb-8 gap-x-1`}
+          className={`mb-8 flex items-center gap-x-2`}
           // onClick={() => useMiniToastStore.getState().toast("hello", "updated", "cloud")}
         >
-          <img src={icon} className={`h-[20px]`} alt="icon" /> Apex Trading
+          <img src={icon} className={`h-[20px]`} alt="icon" />{" "}
+          <span className={`font-medium`}>Apex Trading</span>
         </nav>
 
         <Subtitle className={`mb-3`}>Menu</Subtitle>
@@ -123,7 +125,7 @@ const Sidebar = () => {
 
         <div className={`mt-4 flex w-full flex-col gap-y-2`}>
           <button
-            className={`mx-auto flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-blue-300 px-2 text-lg text-blue-600 outline-[4px] outline-blue-100`}
+            className={`mx-auto flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-blue-300 px-2 text-lg text-blue-600 outline-[4px] outline-blue-100 dark:border-gray-700 dark:text-blue-400 dark:outline-gray-600`}
             onClick={handleMenuClick}
           >
             +
@@ -132,16 +134,18 @@ const Sidebar = () => {
             <Menu hook={menuHook}>
               <div className={`flex flex-col`} onClick={menuHook.closeMenu}>
                 <button
-                  className={`flex h-8 items-center justify-between rounded px-2 outline-none hover:bg-gray-100`}
+                  className={`flex h-8 items-center justify-between rounded px-2 outline-none hover:bg-gray-100 hover:dark:bg-zinc-700`}
                   onClick={() => navigate("/newsale")}
                 >
-                  create bill <PlusCircle className={`h-4 w-4 text-blue-600`}></PlusCircle>
+                  create bill{" "}
+                  <PlusCircle className={`h-4 w-4 text-blue-600 dark:text-blue-400`}></PlusCircle>
                 </button>
                 <button
-                  className={`flex h-8 items-center justify-between rounded px-2 outline-none hover:bg-gray-100`}
+                  className={`flex h-8 items-center justify-between rounded px-2 outline-none hover:bg-gray-100 hover:dark:bg-zinc-700`}
                   onClick={() => navigate("/newpurchase")}
                 >
-                  make purhase <PlusCircle className={`h-4 w-4 text-blue-600`}></PlusCircle>
+                  make purhase{" "}
+                  <PlusCircle className={`h-4 w-4 text-blue-600 dark:text-blue-400`}></PlusCircle>
                 </button>
               </div>
             </Menu>
@@ -156,7 +160,7 @@ const Sidebar = () => {
           </div>
         ) : (
           <button
-            className={`flex h-8 w-full cursor-pointer items-center justify-center rounded bg-blue-600 text-white`}
+            className={`flex h-8 w-full cursor-pointer items-center justify-center rounded bg-blue-600 dark:bg-blue-500 text-white `}
             onClick={syncFile}
           >
             {loading ? <Spinner /> : "Cloud sync"}
@@ -174,7 +178,7 @@ const Main = ({ children }) => {
   |--------------------------------------------------
   | min-h-full flex-1 not used
   |--------------------------------------------------
-  */ className={`ml-[200px] bg-gray-50/20 p-4`}
+  */ className={`ml-[200px] p-4`}
     >
       {children}
     </div>

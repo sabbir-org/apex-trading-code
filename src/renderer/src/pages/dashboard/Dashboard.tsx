@@ -120,10 +120,12 @@ const Dashboard = () => {
             return (
               <div
                 key={index}
-                className={`space-y-4 rounded border bg-white p-4 shadow shadow-gray-100`}
+                className={`space-y-4 rounded border bg-white p-4 shadow shadow-gray-100 dark:bg-zinc-800 dark:shadow-none`}
               >
-                <h2 className={`font-medium text-gray-600`}>{data.name}</h2>
-                <h2 className={`text-3xl font-medium text-blue-700`}>{bdt(data.value)}</h2>
+                <h2 className={`font-medium text-gray-600 dark:text-gray-400`}>{data.name}</h2>
+                <h2 className={`text-3xl font-medium text-blue-700 dark:text-blue-400`}>
+                  {bdt(data.value)}
+                </h2>
               </div>
             );
           })}
@@ -140,18 +142,22 @@ const Dashboard = () => {
             return (
               <div
                 key={index}
-                className={`space-y-4 rounded border bg-white p-4 shadow shadow-gray-100`}
+                className={`space-y-4 rounded border bg-white p-4 shadow shadow-gray-100 dark:bg-zinc-800 dark:shadow-none`}
               >
-                <h2 className={`font-medium text-gray-600`}>{data.name}</h2>
-                <h2 className={`text-3xl font-medium text-blue-700`}>{bdt(data.value)}</h2>
+                <h2 className={`font-medium text-gray-600 dark:text-gray-400`}>{data.name}</h2>
+                <h2 className={`text-3xl font-medium text-blue-700 dark:text-blue-400`}>
+                  {bdt(data.value)}
+                </h2>
               </div>
             );
           })}
 
-          <div className={`relative space-y-4 rounded border p-4 shadow shadow-gray-100`}>
-            <span className={`mr-1 font-medium text-gray-600`}>Expense</span>
+          <div
+            className={`relative space-y-4 rounded border p-4 shadow shadow-gray-100 dark:bg-zinc-800 dark:shadow-none`}
+          >
+            <span className={`mr-1 font-medium text-gray-600 dark:text-gray-400`}>Expense</span>
             <Option state={expenseMonth} options={monthOptions} setState={setExpenseMonth} />
-            <h2 className={`text-3xl font-medium text-blue-700`}>
+            <h2 className={`text-3xl font-medium text-blue-700 dark:text-blue-400`}>
               {bdt(getExpenseForMonth(expenseMonth).reduce((acc, curr) => acc + curr.amount, 0))}
             </h2>
           </div>
@@ -162,7 +168,7 @@ const Dashboard = () => {
         |--------------------------------------------------
         | expense form
         |--------------------------------------------------
-        */ className={`flex flex-col justify-between overflow-y-auto rounded border p-4 shadow shadow-gray-100`}
+        */ className={`flex flex-col justify-between overflow-y-auto rounded border p-4 shadow shadow-gray-100 dark:shadow-none`}
         >
           <div className={`flex flex-col overflow-y-auto`}>
             <span className={`font-medium text-gray-600`}>Daily Expense</span>
@@ -172,19 +178,29 @@ const Dashboard = () => {
             >
               <input
                 type="text"
-                className={clsx(`h-8 w-[40%] rounded border bg-white px-2 outline-none`, {
-                  "focus:border-red-300 focus:bg-red-50/30": errors.name,
-                  "focus:border-blue-300 focus:bg-blue-50/30": !errors.name
-                })}
+                className={clsx(
+                  `h-8 w-[40%] rounded border bg-white px-2 outline-none dark:bg-zinc-800`,
+                  {
+                    "focus:border-red-300 focus:bg-red-50/30 dark:focus:border-red-900":
+                      errors.name,
+                    "focus:border-blue-300 focus:bg-blue-50/30 focus:dark:border-blue-300/40":
+                      !errors.name
+                  }
+                )}
                 placeholder="enter name"
                 {...register("name")}
               />
               <input
                 type="text"
-                className={clsx(`h-8 w-[40%] rounded border bg-white px-2 outline-none`, {
-                  "focus:border-red-300 focus:bg-red-50/30": errors.amount,
-                  "focus:border-blue-300 focus:bg-blue-50/30": !errors.amount
-                })}
+                className={clsx(
+                  `h-8 w-[40%] rounded border bg-white px-2 outline-none dark:bg-zinc-800`,
+                  {
+                    "focus:border-red-300 focus:bg-red-50/30 dark:focus:border-red-900":
+                      errors.amount,
+                    "focus:border-blue-300 focus:bg-blue-50/30 focus:dark:border-blue-300/40":
+                      !errors.amount
+                  }
+                )}
                 placeholder="enter amount"
                 {...register("amount", { valueAsNumber: true })}
               />

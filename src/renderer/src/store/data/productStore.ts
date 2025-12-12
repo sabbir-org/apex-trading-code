@@ -30,11 +30,8 @@ export const useProductStore = create<State>((set, get) => ({
     }
   },
 
-  getProductDetails: (id) => {
-    return get().products.find((product) => product.id === id);
-  },
-
-
+  getProductDetails: (id) => get().products?.find((product) => product.id === id),
+  
   updateProduct: async (product) => {
     set({ loading: true, error: null });
     try {

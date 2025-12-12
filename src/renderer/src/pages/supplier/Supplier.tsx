@@ -1,12 +1,12 @@
-import { TopBar } from "@/components"
-import { action } from "@/lib/constants"
-import { bdt } from "@/lib/utils"
-import { useSheetStore, useSupplierStore } from "@/store"
-import { TSupplier } from "@shared/models"
-import { ColumnDef } from "@tanstack/react-table"
-import { CirclePlus } from "lucide-react"
-import { useEffect, useState } from "react"
-import { DataTable } from "./DataTable"
+import { TopBar } from "@/components";
+import { action } from "@/lib/constants";
+import { bdt } from "@/lib/utils";
+import { useSheetStore, useSupplierStore } from "@/store";
+import { TSupplier } from "@shared/models";
+import { ColumnDef } from "@tanstack/react-table";
+import { CirclePlus } from "lucide-react";
+import { useEffect, useState } from "react";
+import { DataTable } from "./DataTable";
 
 const columns: ColumnDef<TSupplier>[] = [
   {
@@ -41,20 +41,20 @@ const columns: ColumnDef<TSupplier>[] = [
     accessorKey: "lastSale",
     header: "Last Sale"
   }
-]
+];
 
 const Supplier = () => {
-  const { suppliers, selectedIds } = useSupplierStore()
-  const { openSheet } = useSheetStore()
-  const [filteredSuppliers, setFilteredSuppliers] = useState<TSupplier[]>([])
-  const multiSelected = selectedIds.length > 0
+  const { suppliers, selectedIds } = useSupplierStore();
+  const { openSheet } = useSheetStore();
+  const [filteredSuppliers, setFilteredSuppliers] = useState<TSupplier[]>([]);
+  const multiSelected = selectedIds.length > 0;
 
   useEffect(() => {
-    setFilteredSuppliers(suppliers)
-  }, [suppliers])
+    setFilteredSuppliers(suppliers);
+  }, [suppliers]);
 
   function handleAddSupplier() {
-    openSheet(action.supplier.create)
+    openSheet(action.supplier.create);
   }
 
   return (
@@ -63,9 +63,9 @@ const Supplier = () => {
         {!multiSelected && (
           <button
             onClick={handleAddSupplier}
-            className={`flex h-full items-center gap-x-2 border-r px-4 hover:bg-gray-100`}
+            className={`flex h-full items-center gap-x-2 border-r px-4 hover:bg-gray-100 hover:dark:bg-zinc-700`}
           >
-            <CirclePlus size={18} className={`text-blue-600`}></CirclePlus>
+            <CirclePlus size={18} className={`text-blue-600 dark:text-blue-400`}></CirclePlus>
             <span className={`mt-0.5`}>Add New Supplier</span>
           </button>
         )}
@@ -73,6 +73,6 @@ const Supplier = () => {
 
       <DataTable columns={columns} data={filteredSuppliers} />
     </>
-  )
-}
-export default Supplier
+  );
+};
+export default Supplier;

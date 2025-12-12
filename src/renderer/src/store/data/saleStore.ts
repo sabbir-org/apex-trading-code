@@ -7,7 +7,6 @@ interface State {
   loading: boolean;
   error: string | null;
   cart: TSaleProduct[];
-  getLastId: () => string;
   fetchSales: () => Promise<void>;
   updateSale: (sale: TSale) => Promise<{ success: boolean }>;
   trashSale: (saleId: string) => Promise<void>;
@@ -29,15 +28,6 @@ export const useSaleStore = create<State>((set, get) => ({
       set({ sales, loading: false });
     } catch (err: any) {
       set({ error: err.message || "Failed to load sales", loading: false });
-    }
-  },
-
-  getLastId: () => {
-    try {
-      const lastId = get().sales[get().sales.length - 1].id;
-      return lastId;
-    } catch (err: any) {
-      return "P000";
     }
   },
 

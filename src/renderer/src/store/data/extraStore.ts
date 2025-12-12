@@ -40,7 +40,7 @@ export const useExtraStore = create<State>((set, get) => ({
 
   getTodayExpense: () => {
     return (
-      get().expenses.filter((expense) => expense.date === today()) || {
+      get().expenses?.filter((expense) => expense.date === today()) || {
         date: today(),
         name: "",
         amount: 0
@@ -49,7 +49,7 @@ export const useExtraStore = create<State>((set, get) => ({
   },
 
   getExpenseForMonth: (month: number) => {
-    return get().expenses.filter((expense) => new Date(expense.date).getMonth() === month);
+    return get().expenses?.filter((expense) => new Date(expense.date).getMonth() === month);
   },
 
   updateExpense: async (expense: TExpense) => {
@@ -71,7 +71,7 @@ export const useExtraStore = create<State>((set, get) => ({
 
   getTodayCollection: () => {
     return (
-      get().collections.find((collection) => collection.date === today()) || {
+      get().collections?.find((collection) => collection.date === today()) || {
         date: today(),
         amount: 0
       }

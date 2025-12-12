@@ -25,3 +25,9 @@ export function bdt(value: number) {
 export const fmtd = (date: string) => date.split("-").reverse().join("-");
 
 export const today = () => new Date().toISOString().split("T")[0];
+
+export const ToggleDarkMode = () => {
+  const html = document.documentElement;
+  html.classList.toggle("dark");
+  localStorage.setItem("theme", html.classList.contains("dark") ? "dark" : "light");
+};
