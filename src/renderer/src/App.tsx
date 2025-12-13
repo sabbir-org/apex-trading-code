@@ -13,7 +13,7 @@ import {
 } from "./pages";
 import CustomerDetails from "./pages/customer/CustomerDetails";
 import { useExtraStore } from "./store";
-import { useThemeStore } from "./store/data/ThemeStore";
+import { useThemeStore } from "./store/data/themeStore";
 
 function App() {
   useEffect(() => {

@@ -20,7 +20,7 @@ export function DatePicker({ label, date, setValue }) {
             size={"sm"}
             variant="outline"
             id="date"
-            className="justify-between font-normal shadow-none"
+            className="justify-between font-normal shadow-none bg-white transition-none dark:bg-zinc-800/100 hover:dark:bg-zinc-700/60"
           >
             {date ? date : "Select date"}
             <ChevronDownIcon />

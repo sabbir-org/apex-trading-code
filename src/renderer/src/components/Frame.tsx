@@ -1,5 +1,6 @@
 import {
   CustomLink,
+  DarkToggle,
   Menu,
   MiniToast,
   Modal,
@@ -26,7 +27,6 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { v4 } from "uuid";
 import icon from "../assets/icon.png";
-import DarkToggle from "./DarkToggle";
 
 const Frame = ({ children }) => {
   const { status, restartApp } = useAutoUpdate();
@@ -44,16 +44,16 @@ const Frame = ({ children }) => {
       <Sheet />
 
       {status.includes("Update now") && (
-        <Notification
-          className={`flex h-[140px] w-[400px] gap-x-2 px-4 py-6`}
-        >
+        <Notification className={`flex h-[140px] w-[400px] gap-x-2 px-4 py-6`}>
           <WandSparkles className={`h-5 w-5 text-blue-600 dark:text-blue-400`} />
           <div>
             <h2 className={`text-base font-medium`}>A new version is available</h2>
-            <p className={`mt-1 mb-4 text-gray-600 dark:text-gray-400`}>Click on update to install the new version</p>
+            <p className={`mt-1 mb-4 text-gray-600 dark:text-gray-400`}>
+              Click on update to install the new version
+            </p>
 
             <button
-              className={`absolute right-4 bottom-4 cursor-pointer rounded bg-blue-50 dark:bg-zinc-700 px-4 py-1 font-medium text-blue-700 dark:text-blue-500`}
+              className={`absolute right-4 bottom-4 cursor-pointer rounded bg-blue-50 px-4 py-1 font-medium text-blue-700 dark:bg-zinc-700/50 dark:text-blue-400`}
               onClick={restartApp}
             >
               Update
@@ -134,14 +134,14 @@ const Sidebar = () => {
             <Menu hook={menuHook}>
               <div className={`flex flex-col`} onClick={menuHook.closeMenu}>
                 <button
-                  className={`flex h-8 items-center justify-between rounded px-2 outline-none hover:bg-gray-100 hover:dark:bg-zinc-700`}
+                  className={`flex h-8 items-center justify-between rounded px-2 outline-none hover:bg-gray-100 hover:dark:bg-zinc-700/60`}
                   onClick={() => navigate("/newsale")}
                 >
                   create bill{" "}
                   <PlusCircle className={`h-4 w-4 text-blue-600 dark:text-blue-400`}></PlusCircle>
                 </button>
                 <button
-                  className={`flex h-8 items-center justify-between rounded px-2 outline-none hover:bg-gray-100 hover:dark:bg-zinc-700`}
+                  className={`flex h-8 items-center justify-between rounded px-2 outline-none hover:bg-gray-100 hover:dark:bg-zinc-700/60`}
                   onClick={() => navigate("/newpurchase")}
                 >
                   make purhase{" "}
@@ -160,7 +160,7 @@ const Sidebar = () => {
           </div>
         ) : (
           <button
-            className={`flex h-8 w-full cursor-pointer items-center justify-center rounded bg-blue-600 dark:bg-blue-500 text-white `}
+            className={`flex h-8 w-full cursor-pointer items-center justify-center rounded bg-blue-600 text-white dark:bg-blue-500`}
             onClick={syncFile}
           >
             {loading ? <Spinner /> : "Cloud sync"}

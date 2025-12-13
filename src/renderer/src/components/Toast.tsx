@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
 import { useToastStore } from "@/store";
 import { CheckCircle, CircleX, Info } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import style from "./css/toast.module.css";
 
 type Props = {};
@@ -26,19 +26,19 @@ const Toast = ({}: Props) => {
   return (
     <div
       ref={toastRef}
-      className={`fixed right-8 bottom-6 z-20 flex min-h-12 w-[250px] items-center gap-x-3 rounded border bg-white px-4 py-2 shadow ${openToastId && style.show_toast} ${isAnimating && style.hide_toast}`}
+      className={`fixed right-8 bottom-6 z-20 flex min-h-12 w-[250px] items-center gap-x-3 rounded border bg-white px-4 py-2 shadow dark:bg-zinc-800 dark:shadow-none ${openToastId && style.show_toast} ${isAnimating && style.hide_toast}`}
       onContextMenu={(e) => e.stopPropagation()}
     >
       {status === "error" ? (
         <CircleX size={18} className={`text-red-600`} />
       ) : status === "success" ? (
-        <CheckCircle size={18} className={`text-blue-600`} />
+        <CheckCircle size={18} className={`text-blue-600 dark:text-blue-400`} />
       ) : status === "info" ? (
-        <Info size={18} className={`text-blue-600`}></Info>
+        <Info size={18} className={`text-blue-600 dark:text-blue-400`}></Info>
       ) : null}
-      <span className={`text-gray-600`}>{toastContent}</span>
+      <span className={`text-gray-600 dark:text-gray-400`}>{toastContent}</span>
       <div
-        className={`absolute bottom-0 left-0 h-[2px] ${status === "error" ? "bg-red-600" : "bg-blue-600"} bg-blue-600`}
+        className={`absolute bottom-0 left-0 h-[2px] ${status === "error" ? "bg-red-600" : "bg-blue-600 dark:bg-blue-400"} `}
         style={{ width: width <= 0 ? 0 : width }}
       ></div>
     </div>

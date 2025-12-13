@@ -1,4 +1,4 @@
-import { Options, Subtitle, Title } from "@/components";
+import { Input, Options, Subtitle, Title } from "@/components";
 import { DatePicker } from "@/components/ui/datePicker";
 import { action, paymentOptions } from "@/lib/constants";
 import { htmlToPdf } from "@/lib/htmlToPdf";
@@ -12,7 +12,6 @@ import {
 } from "@/store";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { TPurchase } from "@shared/models";
-import clsx from "clsx";
 import { useEffect, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { v4 } from "uuid";
@@ -132,45 +131,37 @@ const NewPurchase = () => {
           <Subtitle>create new purchase</Subtitle>
         </div>
         <form onSubmit={handleSubmit(onSubmit)} className={`space-y-2`}>
-          <div className={`flex flex-col gap-y-2`}>
-            <label htmlFor="serial">
-              Bill Number{" "}
-              {formData.supplier && <span className={`font-bold text-blue-600`}>*</span>}
-            </label>
-            <input
-              className={clsx(`h-8 rounded border px-2 outline-none`, {
-                "focus:border-red-300 focus:bg-red-50/30": errors.serial,
-                "focus:border-blue-300 focus:bg-blue-50/30": !errors.serial
-              })}
-              type="text"
-              placeholder="custom bill number"
-              {...register("serial")}
-            />
-          </div>
-          <div className={`flex flex-col gap-y-2`}>
-            <label htmlFor="poNum">PO Number</label>
-            <input
-              className={clsx(`h-8 rounded border px-2 outline-none`, {
-                "focus:border-red-300 focus:bg-red-50/30": errors.poNum,
-                "focus:border-blue-300 focus:bg-blue-50/30": !errors.poNum
-              })}
-              type="text"
-              placeholder="enter PO number"
-              {...register("poNum")}
-            />
-          </div>
-          <div className={`flex flex-col gap-y-2`}>
-            <label htmlFor="chalanNum">Chalan Number</label>
-            <input
-              className={clsx(`h-8 rounded border px-2 outline-none`, {
-                "focus:border-red-300 focus:bg-red-50/30": errors.chalanNum,
-                "focus:border-blue-300 focus:bg-blue-50/30": !errors.chalanNum
-              })}
-              type="text"
-              placeholder="enter chalan number"
-              {...register("chalanNum")}
-            />
-          </div>
+          {/* -----------BILL NUMBER---------------- */}
+
+          <Input
+            label="Bill Number"
+            require={!!formData.supplier}
+            error={!!errors.serial}
+            type="text"
+            placeholder="custom bill number"
+            {...register("serial")}
+          />
+          {/* -----------PO NUMBER---------------- */}
+
+          <Input
+            label="PO Number"
+            error={!!errors.poNum}
+            type="text"
+            placeholder="enter PO number"
+            {...register("poNum")}
+          />
+
+          {/* -----------CHALAN NUMBER---------------- */}
+
+          <Input
+            label="Chalan Number"
+            error={!!errors.chalanNum}
+            type="text"
+            placeholder="enter chalan number"
+            {...register("chalanNum")}
+          />
+
+          {/* -----------BILLING DATE---------------- */}
 
           <DatePicker
             label="Billing Date"
@@ -178,10 +169,13 @@ const NewPurchase = () => {
             setValue={setValue}
           ></DatePicker>
 
+          {/* -----------SUPPLIER---------------- */}
+
           <div className={`flex flex-col gap-y-2`}>
             <label htmlFor="supplier">Supplier</label>
-            <div
-              className={`flex h-8 items-center rounded border px-2 hover:bg-zinc-100`}
+            <button
+              type="button"
+              className={`flex h-8 items-center rounded border px-2 hover:bg-zinc-100 dark:bg-zinc-800/100 hover:dark:bg-zinc-700/60`}
               onClick={() =>
                 openModal(action.common.searchuser, {
                   storedUsers: suppliers,
@@ -191,14 +185,18 @@ const NewPurchase = () => {
               }
             >
               <p>{formData.supplier?.name || "select supplier"}</p>
-            </div>
+            </button>
           </div>
+
+          {/* -----------PRODUCTS---------------- */}
+
           <div className={`flex flex-col gap-y-2`}>
             <label htmlFor="products">
-              Products <span className={`font-bold text-blue-600`}>*</span>
+              Products <span className={`font-bold text-blue-600 dark:text-blue-400`}>*</span>
             </label>
-            <div
-              className={`flex h-8 items-center rounded border px-2 hover:bg-zinc-100`}
+            <button
+              type="button"
+              className={`flex h-8 items-center rounded border px-2 hover:bg-zinc-100 dark:bg-zinc-800/100 hover:dark:bg-zinc-700/60`}
               onClick={() =>
                 openModal(action.purchase.cart, {
                   storedItems: products,
@@ -207,13 +205,17 @@ const NewPurchase = () => {
               }
             >
               <p>{"select products"}</p>
-            </div>
+            </button>
           </div>
+
+          {/* -----------PAYMENT OPTION---------------- */}
 
           <div className={`flex flex-col gap-y-2`}>
             <label htmlFor="paymentOption">
               Payment Option{" "}
-              {!formData.supplier && <span className={`font-bold text-blue-600`}>*</span>}
+              {!formData.supplier && (
+                <span className={`font-bold text-blue-600 dark:text-blue-400`}>*</span>
+              )}
             </label>
             <Options
               placeholder="payment options"
@@ -224,45 +226,40 @@ const NewPurchase = () => {
             ></Options>
           </div>
 
-          <div className={`flex flex-col gap-y-2`}>
-            <label htmlFor="paid">Paid</label>
-            <input
-              className={clsx(`h-8 rounded border px-2 outline-none disabled:bg-zinc-100`, {
-                "focus:border-red-300 focus:bg-red-50/30": errors.paid,
-                "focus:border-blue-300 focus:bg-blue-50/30": !errors.paid
-              })}
-              type="text"
-              disabled={!formData.supplier}
-              placeholder={formData.paid.toString()}
-              onChange={(e) => {
-                const value = e.target.value === "" ? 0 : Number(e.target.value);
-                setValue("paid", value);
-              }}
-            />
-          </div>
+          {/* -----------PAID AMOUNT---------------- */}
 
-          <div className={`flex flex-col gap-y-2`}>
-            <label htmlFor="desc">Remarks</label>
-            <input
-              className={clsx(`h-8 rounded border px-2 outline-none`, {
-                "focus:border-red-300 focus:bg-red-50/30": errors.desc,
-                "focus:border-blue-300 focus:bg-blue-50/30": !errors.desc
-              })}
-              type="text"
-              placeholder="write remarks"
-              {...register("desc")}
-            />
-          </div>
+          <Input
+            label="Paid"
+            error={!!errors.paid}
+            type="text"
+            disabled={!formData.supplier}
+            placeholder={formData.paid.toString()}
+            onChange={(e) => {
+              const value = e.target.value === "" ? 0 : Number(e.target.value);
+              setValue("paid", value);
+            }}
+          />
+
+          {/* -----------REMARKS---------------- */}
+
+          <Input
+            label="Remarks"
+            error={!!errors.desc}
+            type="text"
+            placeholder="write remarks"
+            {...register("desc")}
+          />
+
           <button
             type="submit"
-            className={`mt-2 h-8 cursor-pointer rounded border border-blue-400 px-4 text-blue-600`}
+            className={`mt-2 h-8 cursor-pointer rounded border border-blue-400 px-4 text-blue-600 dark:border-zinc-700 dark:text-blue-400`}
           >
             Confirm Purchase
           </button>
         </form>
 
         <ul
-          className={`mt-4 ml-4 list-disc text-sm text-zinc-400`} /**
+          className={`mt-4 ml-4 list-disc text-sm text-zinc-400 dark:text-zinc-500`} /**
       |--------------------------------------------------
       | instructions
       |--------------------------------------------------

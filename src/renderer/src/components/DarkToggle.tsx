@@ -1,5 +1,5 @@
 import { Switch } from "@/components/ui/switch";
-import { useThemeStore } from "@/store/data/ThemeStore";
+import { useThemeStore } from "@/store/data/themeStore";
 
 function DarkToggle() {
   const checked = useThemeStore((state) => state.theme === "dark");

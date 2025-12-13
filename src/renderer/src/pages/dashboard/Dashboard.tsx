@@ -123,7 +123,7 @@ const Dashboard = () => {
                 className={`space-y-4 rounded border bg-white p-4 shadow shadow-gray-100 dark:bg-zinc-800 dark:shadow-none`}
               >
                 <h2 className={`font-medium text-gray-600 dark:text-gray-400`}>{data.name}</h2>
-                <h2 className={`text-3xl font-medium text-blue-700 dark:text-blue-400`}>
+                <h2 className={`text-3xl font-medium text-blue-700 dark:text-zinc-400`}>
                   {bdt(data.value)}
                 </h2>
               </div>
@@ -145,7 +145,7 @@ const Dashboard = () => {
                 className={`space-y-4 rounded border bg-white p-4 shadow shadow-gray-100 dark:bg-zinc-800 dark:shadow-none`}
               >
                 <h2 className={`font-medium text-gray-600 dark:text-gray-400`}>{data.name}</h2>
-                <h2 className={`text-3xl font-medium text-blue-700 dark:text-blue-400`}>
+                <h2 className={`text-3xl font-medium text-blue-700 dark:text-zinc-400`}>
                   {bdt(data.value)}
                 </h2>
               </div>
@@ -157,7 +157,7 @@ const Dashboard = () => {
           >
             <span className={`mr-1 font-medium text-gray-600 dark:text-gray-400`}>Expense</span>
             <Option state={expenseMonth} options={monthOptions} setState={setExpenseMonth} />
-            <h2 className={`text-3xl font-medium text-blue-700 dark:text-blue-400`}>
+            <h2 className={`text-3xl font-medium text-blue-700 dark:text-zinc-400`}>
               {bdt(getExpenseForMonth(expenseMonth).reduce((acc, curr) => acc + curr.amount, 0))}
             </h2>
           </div>
@@ -206,9 +206,9 @@ const Dashboard = () => {
               />
               <button
                 type="submit"
-                className={`h-8 w-[70px] cursor-pointer rounded border border-blue-400 outline-none`}
+                className={`h-8 w-[70px] cursor-pointer rounded border border-blue-400 dark:border-zinc-700 outline-none`}
               >
-                <Plus className={`mx-auto h-5 w-5 text-blue-600`}></Plus>
+                <Plus className={`mx-auto h-5 w-5 text-blue-600 dark:text-blue-400`}></Plus>
               </button>
             </form>
 

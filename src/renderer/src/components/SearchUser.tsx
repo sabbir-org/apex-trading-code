@@ -29,7 +29,7 @@ const SearchUser = ({ args }) => {
   return (
     <div className={`h-[350px] w-[450px]`}>
       <div
-        className={`relative flex h-8 w-[200px] items-center rounded border border-gray-300 px-2 focus-within:border-blue-300 focus-within:bg-blue-50/30`}
+        className={`relative flex h-8 w-[200px] items-center rounded border border-gray-300 px-2 focus-within:border-blue-300 focus-within:bg-blue-50/30 dark:border-zinc-700 focus-within:dark:bg-zinc-700/20`}
       >
         <label htmlFor="search">
           <Search className={`absolute top-2 left-2 h-4 w-4 text-gray-500`} />
@@ -44,10 +44,10 @@ const SearchUser = ({ args }) => {
       </div>
 
       <button
-        className={`absolute top-4 right-4 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-blue-50`}
+        className={`absolute top-4 right-4 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-blue-50 dark:bg-zinc-700`}
         onClick={handleAddNewUser}
       >
-        <Plus className={`h-4 w-4 text-blue-600`}></Plus>
+        <Plus className={`h-4 w-4 text-blue-600 dark:text-blue-400`}></Plus>
       </button>
 
       <div className={`mt-2`}>
@@ -58,7 +58,7 @@ const SearchUser = ({ args }) => {
               <div
                 key={item.id}
                 onClick={() => handleSelectUser(item)}
-                className={`rounded border border-zinc-200 px-2 py-1 hover:bg-gray-100`}
+                className={`rounded border border-zinc-200 px-2 py-1 hover:bg-gray-100 dark:border-zinc-600 hover:dark:bg-zinc-700/60`}
               >
                 {item.name} - {item.identifier} - {item.address}
               </div>

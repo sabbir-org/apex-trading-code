@@ -244,7 +244,7 @@ app.whenReady().then(() => {
   ipcMain.handle("reloadDatabase", async () => await reloadDatabase());
 
   createWindow();
-  autoStart();
+  !is.dev && autoStart();
   // verify().catch(console.error)
 
   app.on("activate", function () {

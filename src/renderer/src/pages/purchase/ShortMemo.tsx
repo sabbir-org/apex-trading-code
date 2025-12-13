@@ -10,18 +10,20 @@ const ShortMemo = ({ args }) => {
   return (
     <div className={``}>
       <button
-        className={`absolute top-4 right-4 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-blue-50`}
+        className={`absolute top-4 right-4 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-blue-50 dark:border dark:border-zinc-600 dark:bg-transparent`}
         onClick={useModalStore.getState().closeModal}
       >
-        <X className={`h-4 w-4 text-blue-600`}></X>
+        <X className={`h-4 w-4 text-blue-600 dark:text-blue-400`}></X>
       </button>
       <div className={`p-6`}>
         <div
-          className={`mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-blue-100`}
+          className={`mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-blue-50 dark:border dark:border-zinc-600 dark:bg-transparent`}
         >
-          <Check className={`text-2xl text-blue-600`}></Check>
+          <Check className={`text-2xl text-blue-600 dark:text-blue-400`}></Check>
         </div>
-        <h2 className={`mt-4 text-center text-lg font-medium text-blue-900`}>Memo Created</h2>
+        <h2 className={`mt-4 text-center text-lg font-medium text-blue-900 dark:text-blue-400`}>
+          Memo Created
+        </h2>
 
         <h2 className={`mt-4 text-lg font-medium text-gray-800`}>Purchase Memo</h2>
         <p className={``}>{address}</p>
@@ -45,7 +47,7 @@ const ShortMemo = ({ args }) => {
         </div>
 
         <button
-          className={`ml-auto block h-7 w-fit cursor-pointer rounded border border-blue-400 px-4 text-blue-600`}
+          className={`ml-auto block h-7 w-fit cursor-pointer rounded border border-blue-400 px-4 text-blue-600 dark:border-zinc-700 dark:text-blue-400`}
           onClick={actionFunction}
         >
           Print

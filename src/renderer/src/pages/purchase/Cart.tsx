@@ -30,7 +30,7 @@ const Cart = ({ args }) => {
   return (
     <div className={`min-h-[600px] w-[800px]`}>
       <div
-        className={`relative flex h-8 w-[200px] items-center rounded border border-gray-300 px-2 focus-within:border-blue-300 focus-within:bg-blue-50/30`}
+        className={`relative flex h-8 w-[200px] items-center rounded border px-2 focus-within:border-blue-300 focus-within:bg-blue-50/30 focus-within:dark:border-zinc-700 focus-within:dark:bg-zinc-700/20`}
       >
         <label htmlFor="search">
           <Search className={`absolute top-2 left-2 h-4 w-4 text-gray-500`} />
@@ -46,7 +46,7 @@ const Cart = ({ args }) => {
       </div>
 
       <button
-        className={`absolute top-4 right-4 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-blue-50`}
+        className={`absolute top-4 right-4 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-blue-50 dark:bg-zinc-700`}
         onClick={handleAddNewProduct}
       >
         <Plus className={`h-4 w-4 text-blue-600`}></Plus>
@@ -56,7 +56,7 @@ const Cart = ({ args }) => {
         <p className={`mb-2 text-gray-400`}>suggestions</p>
         <div className={`h-[480px] overflow-y-auto rounded border`}>
           <div
-            className={`sticky top-0 grid h-8 grid-cols-8 items-center gap-x-2 border-b bg-gray-50 px-2`}
+            className={`sticky top-0 grid h-8 grid-cols-8 items-center gap-x-2 border-b bg-gray-50 px-2 dark:bg-zinc-800`}
           >
             <p className={`col-span-2 font-medium`}>Name</p>
             <p className={`font-medium`}>Brand</p>
@@ -72,13 +72,13 @@ const Cart = ({ args }) => {
             return (
               <div
                 key={item.id}
-                className={`grid min-h-9 grid-cols-8 items-center gap-x-2 rounded border-b px-2 hover:bg-gray-50 ${matchedProduct ? "text-blue-600" : ""}`}
+                className={`grid min-h-9 grid-cols-8 items-center gap-x-2 rounded border-b px-2 hover:bg-gray-50 dark:hover:bg-zinc-700/20 ${matchedProduct ? "text-blue-600 dark:text-blue-400" : ""}`}
                 onMouseDown={() => updateCart(item)}
               >
                 <p className={`col-span-2 flex items-center gap-x-2`}>
                   {matchedProduct ? (
                     <Check
-                      className={`h-[13px] w-[13px] rounded border border-blue-300 bg-blue-500 text-white`}
+                      className={`h-[13px] w-[13px] rounded border border-blue-300 bg-blue-500 text-white dark:border-zinc-700 dark:bg-zinc-600`}
                     ></Check>
                   ) : (
                     <span
@@ -134,11 +134,14 @@ const Cart = ({ args }) => {
       </div>
 
       <div className={`mt-4 flex justify-between space-x-2`}>
-        <button className={`cursor-pointer text-blue-600 underline`} onClick={clearCart}>
+        <button
+          className={`cursor-pointer text-blue-600 underline dark:text-blue-400`}
+          onClick={clearCart}
+        >
           Reset
         </button>
         <button
-          className={`h-8 w-[150px] cursor-pointer rounded border border-blue-400 font-medium text-blue-600`}
+    className={`h-8 w-[150px] cursor-pointer rounded border border-blue-400 font-medium text-blue-600 dark:border-zinc-700 dark:text-blue-400`}
           onClick={handleConfirm}
         >
           Add
