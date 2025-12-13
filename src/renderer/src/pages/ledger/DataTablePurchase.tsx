@@ -66,7 +66,7 @@ export function DataTablePurchase<Purchase extends TPurchase, TValue>({
       {menuHook.openMenuId === selectedId && (
         <Menu hook={menuHook}>
           <button
-            className={`h-8 rounded hover:bg-gray-100`}
+            className={`h-8 rounded hover:bg-gray-100 hover:dark:bg-zinc-700/60`}
             onClick={() => handleShowDeleteOption()}
           >
             Delete

@@ -1,8 +1,8 @@
+import { Input } from "@/components";
 import { bdt } from "@/lib/utils";
 import { useCustomerStore } from "@/store";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { TCustomer } from "@shared/models";
-import clsx from "clsx";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
@@ -34,38 +34,32 @@ const EditSale = ({ args }) => {
     <>
       <p className={`font-medium text-gray-800`}>Edit Ledger</p>
       <form onSubmit={handleSubmit(onSubmit)} className={`mt-6 space-y-4`}>
-        <div className={`flex flex-col gap-y-2`}>
-          <label htmlFor="address">Bill Amount</label>
-          <input
-            className={clsx(`h-8 rounded border px-2 outline-none`, {
-              "focus:border-red-300 focus:bg-red-50/30": errors.totalPurchase,
-              "focus:border-blue-300 focus:bg-blue-50/30": !errors.totalPurchase
-            })}
-            type="text"
-            placeholder={bdt(customer.totalPurchase)}
-            onChange={(e) => {
-              const value = e.target.value === "" ? 0 : Number(e.target.value);
-              setValue("totalPurchase", value);
-            }}
-          />
-        </div>
-        <div className={`flex flex-col gap-y-2`}>
-          <label htmlFor="address">Paid</label>
-          <input
-            className={clsx(`h-8 rounded border px-2 outline-none`, {
-              "focus:border-red-300 focus:bg-red-50/30": errors.totalPaid,
-              "focus:border-blue-300 focus:bg-blue-50/30": !errors.totalPaid
-            })}
-            type="text"
-            placeholder={bdt(customer.totalPaid)}
-            onChange={(e) => {
-              const value = e.target.value === "" ? 0 : Number(e.target.value);
-              setValue("totalPaid", value);
-            }}
-          />
-        </div>
+        <Input
+          label="Bill Amount"
+          error={!!errors.totalPurchase}
+          type="text"
+          placeholder={bdt(customer.totalPurchase)}
+          onChange={(e) => {
+            const value = e.target.value === "" ? 0 : Number(e.target.value);
+            setValue("totalPurchase", value);
+          }}
+        />
 
-        <button type="submit" className={`h-8 w-full rounded border border-blue-300 text-blue-600`}>
+        <Input
+          label="Paid"
+          error={!!errors.totalPaid}
+          type="text"
+          placeholder={bdt(customer.totalPaid)}
+          onChange={(e) => {
+            const value = e.target.value === "" ? 0 : Number(e.target.value);
+            setValue("totalPaid", value);
+          }}
+        />
+
+        <button
+          type="submit"
+          className={`h-8 w-full rounded border border-blue-300 text-blue-600 dark:border-zinc-700 dark:text-blue-400`}
+        >
           Confirm
         </button>
       </form>

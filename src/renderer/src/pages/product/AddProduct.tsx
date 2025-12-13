@@ -1,6 +1,6 @@
+import { Input } from "@/components";
 import { useProductStore } from "@/store";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { clsx } from "clsx";
 import { useForm } from "react-hook-form";
 import { v4 } from "uuid";
 import { z } from "zod";
@@ -45,74 +45,52 @@ const AddProduct = () => {
 
   return (
     <>
-      <p className={`font-medium text-gray-800`}>Add New Product</p>
+      <p className={`font-medium text-gray-800 dark:text-zinc-400`}>Add New Product</p>
       <form onSubmit={handleSubmit(onSubmit)} className={`mt-6 space-y-4`}>
-        <div className={`flex flex-col gap-y-2`}>
-          <label htmlFor="name">Product Name</label>
-          <input
-            className={clsx(`h-8 rounded border px-2 outline-none`, {
-              "focus:border-red-300 focus:bg-red-50/30": errors.name,
-              "focus:border-blue-300 focus:bg-blue-50/30": !errors.name
-            })}
-            type="text"
-            placeholder="product name"
-            {...register("name")}
-          />
-        </div>
+        <Input
+          label="Product Name"
+          type="text"
+          error={!!errors.name}
+          placeholder="product name"
+          {...register("name")}
+        />
 
-        <div className={`flex flex-col gap-y-2`}>
-          <label htmlFor="address">Category</label>
-          <input
-            className={clsx(`h-8 rounded border px-2 outline-none`, {
-              "focus:border-red-300 focus:bg-red-50/30": errors.category,
-              "focus:border-blue-300 focus:bg-blue-50/30": !errors.category
-            })}
-            type="text"
-            placeholder="product category"
-            {...register("category")}
-          />
-        </div>
+        <Input
+          label="Category"
+          type="text"
+          error={!!errors.category}
+          placeholder="product category"
+          {...register("category")}
+        />
 
-        <div className={`flex flex-col gap-y-2`}>
-          <label htmlFor="brand">Brand</label>
-          <input
-            className={clsx(`h-8 rounded border px-2 outline-none`, {
-              "focus:border-red-300 focus:bg-red-50/30": errors.brand,
-              "focus:border-blue-300 focus:bg-blue-50/30": !errors.brand
-            })}
-            type="text"
-            placeholder="product brand"
-            {...register("brand")}
-          />
-        </div>
+        <Input
+          label="Brand"
+          type="text"
+          error={!!errors.brand}
+          placeholder="product brand"
+          {...register("brand")}
+        />
 
-        <div className={`flex flex-col gap-y-2`}>
-          <label htmlFor="size">Size</label>
-          <input
-            className={clsx(`h-8 rounded border px-2 outline-none`, {
-              "focus:border-red-300 focus:bg-red-50/30": errors.size,
-              "focus:border-blue-300 focus:bg-blue-50/30": !errors.size
-            })}
-            type="text"
-            placeholder="product size"
-            {...register("size")}
-          />
-        </div>
+        <Input
+          label="Size"
+          type="text"
+          error={!!errors.size}
+          placeholder="product size"
+          {...register("size")}
+        />
 
-        <div className={`flex flex-col gap-y-2`}>
-          <label htmlFor="unit">Unit</label>
-          <input
-            className={clsx(`h-8 rounded border px-2 outline-none`, {
-              "focus:border-red-300 focus:bg-red-50/30": errors.unit,
-              "focus:border-blue-300 focus:bg-blue-50/30": !errors.unit
-            })}
-            type="text"
-            placeholder="size unit"
-            {...register("unit")}
-          />
-        </div>
+        <Input
+          label="Unit"
+          error={!!errors.unit}
+          type="text"
+          placeholder="size unit"
+          {...register("unit")}
+        />
 
-        <button type="submit" className={`h-8 w-full rounded border border-blue-300 text-blue-600`}>
+        <button
+          type="submit"
+          className={`h-8 w-full rounded border border-blue-300 text-blue-600 dark:border-zinc-700 dark:text-blue-400`}
+        >
           Add product
         </button>
       </form>

@@ -2,7 +2,7 @@ import { Input, Options, Subtitle, Title } from "@/components";
 import { DatePicker } from "@/components/ui/datePicker";
 import { action, paymentOptions } from "@/lib/constants";
 import { htmlToPdf } from "@/lib/htmlToPdf";
-import { today } from "@/lib/utils";
+import { fmtd, today } from "@/lib/utils";
 import {
   useCustomerStore,
   useModalStore,
@@ -118,18 +118,20 @@ const NewSale = () => {
   };
 
   const printPdfHandler = () => {
-    const { customer, serial } = formData;
+    const { customer, serial, billingDate } = formData;
     const name = customer
-      ? `${serial}-${customer.name.toLowerCase()}-${customer.identifier.toLowerCase()}`
+      ? `${serial}-${customer.name.toLowerCase()}-${customer.identifier.toLowerCase()}-${fmtd(billingDate)}`
       : "retail";
     reset();
+    pdfRef.current?.classList.add("text-black", "text-xs");
     htmlToPdf(name, pdfRef);
+    pdfRef.current?.classList.remove("text-black", "text-xs");
   };
 
   return (
     <div className={`flex gap-x-2`}>
       <div className={`w-[40%]`}>
-        <div className={`mt-2 mb-8`}>
+        <div className={`mt-2 mb-8`} onClick={printPdfHandler}>
           <Title>New Sale</Title>
           <Subtitle>create new bill</Subtitle>
         </div>

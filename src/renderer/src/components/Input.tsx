@@ -10,10 +10,14 @@ interface InputProps extends React.ComponentProps<"input"> {
 
 const Input: React.FC<InputProps> = ({ className, label, require, error, ...props }) => {
   return (
-    <div className={`flex flex-col gap-y-2`}>
-      <label htmlFor={label}>
-        {label} {require && <span className={`font-bold text-blue-600 dark:text-blue-400`}>*</span>}
-      </label>
+    <div className={`flex flex-col gap-y-2 w-full`}>
+      {label && (
+        <label htmlFor={label}>
+          {label}{" "}
+          {require && <span className={`font-bold text-blue-600 dark:text-blue-400`}>*</span>}
+        </label>
+      )}
+
       <input
         type="text"
         className={cn(

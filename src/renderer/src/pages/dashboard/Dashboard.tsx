@@ -1,4 +1,4 @@
-import { Option, Subtitle, Title } from "@/components";
+import { Input, Option, Subtitle, Title } from "@/components";
 import { monthOptions } from "@/lib/constants";
 import { bdt, today } from "@/lib/utils";
 import {
@@ -11,7 +11,6 @@ import {
 } from "@/store";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { TExpense } from "@shared/models";
-import clsx from "clsx";
 import { Plus } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -123,7 +122,7 @@ const Dashboard = () => {
                 className={`space-y-4 rounded border bg-white p-4 shadow shadow-gray-100 dark:bg-zinc-800 dark:shadow-none`}
               >
                 <h2 className={`font-medium text-gray-600 dark:text-gray-400`}>{data.name}</h2>
-                <h2 className={`text-3xl font-medium text-blue-700 dark:text-zinc-400`}>
+                <h2 className={`text-3xl font-medium text-blue-700 dark:text-zinc-200`}>
                   {bdt(data.value)}
                 </h2>
               </div>
@@ -145,7 +144,7 @@ const Dashboard = () => {
                 className={`space-y-4 rounded border bg-white p-4 shadow shadow-gray-100 dark:bg-zinc-800 dark:shadow-none`}
               >
                 <h2 className={`font-medium text-gray-600 dark:text-gray-400`}>{data.name}</h2>
-                <h2 className={`text-3xl font-medium text-blue-700 dark:text-zinc-400`}>
+                <h2 className={`text-3xl font-medium text-blue-700 dark:text-zinc-200`}>
                   {bdt(data.value)}
                 </h2>
               </div>
@@ -157,7 +156,7 @@ const Dashboard = () => {
           >
             <span className={`mr-1 font-medium text-gray-600 dark:text-gray-400`}>Expense</span>
             <Option state={expenseMonth} options={monthOptions} setState={setExpenseMonth} />
-            <h2 className={`text-3xl font-medium text-blue-700 dark:text-zinc-400`}>
+            <h2 className={`text-3xl font-medium text-blue-700 dark:text-zinc-200`}>
               {bdt(getExpenseForMonth(expenseMonth).reduce((acc, curr) => acc + curr.amount, 0))}
             </h2>
           </div>
@@ -168,45 +167,49 @@ const Dashboard = () => {
         |--------------------------------------------------
         | expense form
         |--------------------------------------------------
-        */ className={`flex flex-col justify-between overflow-y-auto rounded border p-4 shadow shadow-gray-100 dark:shadow-none`}
+        */ className={`flex flex-col justify-between overflow-y-auto rounded border p-4 shadow shadow-gray-100 dark:bg-zinc-800 dark:shadow-none`}
         >
           <div className={`flex flex-col overflow-y-auto`}>
-            <span className={`font-medium text-gray-600`}>Daily Expense</span>
+            <span className={`font-medium text-gray-600 dark:text-gray-400`}>Daily Expense</span>
             <form
               onSubmit={handleSubmit(handleExpense)}
               className={`mt-2 flex justify-between gap-x-2`}
             >
-              <input
+              <Input
                 type="text"
-                className={clsx(
-                  `h-8 w-[40%] rounded border bg-white px-2 outline-none dark:bg-zinc-800`,
-                  {
-                    "focus:border-red-300 focus:bg-red-50/30 dark:focus:border-red-900":
-                      errors.name,
-                    "focus:border-blue-300 focus:bg-blue-50/30 focus:dark:border-blue-300/40":
-                      !errors.name
-                  }
-                )}
-                placeholder="enter name"
+                error={!!errors.name}
+                className={`w-full`}
+                // className={clsx(
+                //   `h-8 w-[40%] rounded border bg-white px-2 outline-none dark:bg-zinc-800`,
+                //   {
+                //     "focus:border-red-300 focus:bg-red-50/30 dark:focus:border-red-900":
+                //       errors.name,
+                //     "focus:border-blue-300 focus:bg-blue-50/30 focus:dark:border-blue-300/40":
+                //       !errors.name
+                //   }
+                // )}
+                placeholder="enter expense"
                 {...register("name")}
               />
-              <input
+              <Input
                 type="text"
-                className={clsx(
-                  `h-8 w-[40%] rounded border bg-white px-2 outline-none dark:bg-zinc-800`,
-                  {
-                    "focus:border-red-300 focus:bg-red-50/30 dark:focus:border-red-900":
-                      errors.amount,
-                    "focus:border-blue-300 focus:bg-blue-50/30 focus:dark:border-blue-300/40":
-                      !errors.amount
-                  }
-                )}
+                error={!!errors.amount}
+                className={`w-full`}
+                // className={clsx(
+                //   `h-8 w-[40%] rounded border bg-white px-2 outline-none dark:bg-zinc-800`,
+                //   {
+                //     "focus:border-red-300 focus:bg-red-50/30 dark:focus:border-red-900":
+                //       errors.amount,
+                //     "focus:border-blue-300 focus:bg-blue-50/30 focus:dark:border-blue-300/40":
+                //       !errors.amount
+                //   }
+                // )}
                 placeholder="enter amount"
                 {...register("amount", { valueAsNumber: true })}
               />
               <button
                 type="submit"
-                className={`h-8 w-[70px] cursor-pointer rounded border border-blue-400 dark:border-zinc-700 outline-none`}
+                className={`h-8 w-[70px] cursor-pointer rounded border border-blue-400 outline-none dark:border-zinc-700`}
               >
                 <Plus className={`mx-auto h-5 w-5 text-blue-600 dark:text-blue-400`}></Plus>
               </button>

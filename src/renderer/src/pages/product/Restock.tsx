@@ -1,6 +1,6 @@
+import { Input } from "@/components";
 import { useModalStore, useProductStore } from "@/store";
 import { zodResolver } from "@hookform/resolvers/zod";
-import clsx from "clsx";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
@@ -36,33 +36,25 @@ const Restock = ({ args }) => {
   return (
     <div>
       <form onSubmit={handleSubmit(onSubmit)} className={`space-y-4`}>
-        <div className={`flex flex-col gap-y-2`}>
-          <label htmlFor="quantity">Quantity</label>
-          <input
-            className={clsx(`h-8 rounded border px-2 outline-none`, {
-              "focus:border-red-300 focus:bg-red-50/30": errors.quantity,
-              "focus:border-blue-300 focus:bg-blue-50/30": !errors.quantity
-            })}
-            type="text"
-            placeholder="quantity"
-            {...register("quantity", { valueAsNumber: true })}
-          />
-        </div>
-        <div className={`flex flex-col gap-y-2`}>
-          <label htmlFor="rate">Rate</label>
-          <input
-            className={clsx(`h-8 rounded border px-2 outline-none`, {
-              "focus:border-red-300 focus:bg-red-50/30": errors.rate,
-              "focus:border-blue-300 focus:bg-blue-50/30": !errors.rate
-            })}
-            type="text"
-            placeholder="rate"
-            {...register("rate", { valueAsNumber: true })}
-          />
-        </div>
+        <Input
+          label="Quantity"
+          error={!!errors.quantity}
+          type="text"
+          placeholder="quantity"
+          {...register("quantity", { valueAsNumber: true })}
+        />
+
+        <Input
+          label="Rate"
+          error={!!errors.rate}
+          type="text"
+          placeholder="rate"
+          {...register("rate", { valueAsNumber: true })}
+        />
+
         <button
           type="submit"
-          className={`h-8 w-full rounded border border-blue-400 text-blue-600 outline-none`}
+          className={`h-8 w-full rounded border border-blue-300 text-blue-600 dark:border-zinc-700 dark:text-blue-400`}
         >
           update
         </button>

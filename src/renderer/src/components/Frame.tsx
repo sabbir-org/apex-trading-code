@@ -160,7 +160,7 @@ const Sidebar = () => {
           </div>
         ) : (
           <button
-            className={`flex h-8 w-full cursor-pointer items-center justify-center rounded bg-blue-600 text-white dark:bg-blue-500`}
+            className={`flex h-8 w-full cursor-pointer items-center justify-center rounded bg-blue-600 text-white dark:bg-transparent dark:border dark:border-zinc-700 dark:text-blue-400`}
             onClick={syncFile}
           >
             {loading ? <Spinner /> : "Cloud sync"}

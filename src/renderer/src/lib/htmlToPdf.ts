@@ -41,4 +41,5 @@ export const htmlToPdf = async (name, pdfRef) => {
   }
 
   pdf.save(`${name}.pdf`);
+  
 };

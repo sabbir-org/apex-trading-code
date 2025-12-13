@@ -16,94 +16,94 @@ const Invoice = ({ saleData, pdfRef }) => {
         <p className={`mb-8 text-center`}>72 B.C.C Road, Wari, Dhaka</p>
 
         <div className={`flex justify-between gap-x-16`}>
-          <div className={`w-1/2`}>
+          <div className={`w-[55%]`}>
             <div className={`flex`}>
-              <p className={`w-[50%]`}>Bill number </p>
+              <p className={`w-[40%]`}>Bill number </p>
               <p className={`before:mr-1 before:content-[':']`}>
                 {customer ? `${serial}-${customer.name.toLowerCase()}` : serial}
               </p>
             </div>
             <div className={`flex`}>
-              <p className={`w-[50%]`}>Customer name </p>
+              <p className={`w-[40%]`}>Customer name </p>
               <p className={`before:mr-1 before:content-[':']`}>{customer?.name}</p>
             </div>
             <div className={`flex`}>
-              <p className={`w-[50%]`}>Adress</p>
+              <p className={`w-[40%]`}>Adress</p>
               <p className={`before:mr-1 before:content-[':']`}>{customer?.address}</p>
             </div>
             <div className={`flex`}>
-              <p className={`w-[50%]`}>Phone </p>
+              <p className={`w-[40%]`}>Phone </p>
               <p className={`before:mr-1 before:content-[':']`}>{customer?.phone}</p>
             </div>
           </div>
 
-          <div className={`w-1/2`}>
+          <div className={`w-[45%]`}>
             <div className={`flex`}>
-              <p className={`w-[50%]`}>Bill Date </p>
+              <p className={`w-[45%]`}>Bill Date </p>
               <p className={`before:mr-1 before:content-[':']`}>{fmtd(billingDate)}</p>
             </div>
             <div className={`flex`}>
-              <p className={`w-[50%]`}>PO Number </p>
+              <p className={`w-[45%]`}>PO Number </p>
               <p className={`before:mr-1 before:content-[':']`}>{poNum}</p>
             </div>
             <div className={`flex`}>
-              <p className={`w-[50%]`}>Chalan Number </p>
+              <p className={`w-[45%]`}>Chalan Number </p>
               <p className={`before:mr-1 before:content-[':']`}>{chalanNum}</p>
             </div>
           </div>
         </div>
         <div className={`mt-4 h-[450px] border-t border-dashed border-[#7c7c7c] pt-4`}>
-          <table className={`w-full border dark:border-zinc-600`}>
+          <table className={`w-full border dark:border-[#52525c]`}>
             <thead>
-              <tr className={`border-b border-black dark:border-zinc-600`}>
+              <tr className={`border-b border-black dark:border-[#52525c]`}>
                 <th className={`p-1`}>SL</th>
-                <th className={`border-l border-black p-1 dark:border-zinc-600`}>Product Name</th>
-                <th className={`border-l border-black p-1 dark:border-zinc-600`}>Brand</th>
-                <th className={`border-l border-black p-1 dark:border-zinc-600`}>Qty</th>
-                <th className={`border-l border-black p-1 dark:border-zinc-600`}>Unit</th>
-                <th className={`border-l border-black p-1 dark:border-zinc-600`}>Rate</th>
-                <th className={`border-l border-black p-1 dark:border-zinc-600`}>Amount</th>
+                <th className={`border-l border-black p-1 dark:border-[#52525c]`}>Product Name</th>
+                <th className={`border-l border-black p-1 dark:border-[#52525c]`}>Brand</th>
+                <th className={`border-l border-black p-1 dark:border-[#52525c]`}>Qty</th>
+                <th className={`border-l border-black p-1 dark:border-[#52525c]`}>Unit</th>
+                <th className={`border-l border-black p-1 dark:border-[#52525c]`}>Rate</th>
+                <th className={`border-l border-black p-1 dark:border-[#52525c]`}>Amount</th>
               </tr>
             </thead>
             <tbody>
               {products?.map((product, index) => (
                 <tr
                   key={product.productId}
-                  className={`border-b border-black dark:border-zinc-600`}
+                  className={`border-b border-black dark:border-[#52525c]`}
                 >
                   <td className={`p-1`}>{index + 1}</td>
-                  <td className={`border-l border-black p-1 dark:border-zinc-600`}>
+                  <td className={`border-l border-black p-1 dark:border-[#52525c]`}>
                     {product.name} {product.size}
                   </td>
-                  <td className={`border-l border-black p-1 dark:border-zinc-600`}>
+                  <td className={`border-l border-black p-1 dark:border-[#52525c]`}>
                     {product.brand}
                   </td>
-                  <td className={`border-l border-black p-1 dark:border-zinc-600`}>
+                  <td className={`border-l border-black p-1 dark:border-[#52525c]`}>
                     {product.quantity}
                   </td>
-                  <td className={`border-l border-black p-1 dark:border-zinc-600`}>
+                  <td className={`border-l border-black p-1 dark:border-[#52525c]`}>
                     {product.unit}
                   </td>
-                  <td className={`border-l border-black p-1 dark:border-zinc-600`}>
+                  <td className={`border-l border-black p-1 dark:border-[#52525c]`}>
                     {bdt(product.rate)}
                   </td>
-                  <td className={`border-l border-black p-1 dark:border-zinc-600`}>
+                  <td className={`border-l border-black p-1 dark:border-[#52525c]`}>
                     {bdt(product.quantity * product.rate)}
                   </td>
                 </tr>
               ))}
-              <tr className={`border-b border-black dark:border-zinc-600`}>
+              <tr className={`border-b border-black dark:border-[#52525c]`}>
                 <td></td>
-                <td className={`border-l border-black p-1 dark:border-zinc-600`}>Total</td>
+                <td className={`border-l border-black p-1 dark:border-[#52525c]`}>Total</td>
                 <td></td>
                 <td></td>
                 <td></td>
                 <td></td>
                 <td className={`p-1`}>{billAmount}</td>
               </tr>
-              <tr className={`border-b border-black dark:border-zinc-600`}>
+              <tr className={`border-b border-black dark:border-[#52525c]`}>
                 <td></td>
-                <td className={`border-l border-black p-1 dark:border-zinc-600`}>Previous Due</td>
+                <td className={`border-l border-black p-1 dark:border-[#52525c]`}>Previous Due</td>
                 <td></td>
                 <td></td>
                 <td></td>
@@ -111,9 +111,9 @@ const Invoice = ({ saleData, pdfRef }) => {
                 <td className={`p-1`}>{prevDue}</td>
               </tr>
 
-              <tr className={`border-b border-black dark:border-zinc-600`}>
+              <tr className={`border-b border-black dark:border-[#52525c]`}>
                 <td></td>
-                <td className={`border-l border-black p-1 dark:border-zinc-600`}>
+                <td className={`border-l border-black p-1 dark:border-[#52525c]`}>
                   Payment({paymentOption.join(", ")})
                 </td>
                 <td></td>
@@ -125,7 +125,7 @@ const Invoice = ({ saleData, pdfRef }) => {
 
               <tr>
                 <td></td>
-                <td className={`border-l border-black p-1 dark:border-zinc-600`}>Latest Due</td>
+                <td className={`border-l border-black p-1 dark:border-[#52525c]`}>Latest Due</td>
                 <td></td>
                 <td></td>
                 <td></td>

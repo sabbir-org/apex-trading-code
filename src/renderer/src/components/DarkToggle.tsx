@@ -10,7 +10,7 @@ function DarkToggle() {
 
   return (
     <Switch
-      className={`fixed top-3 right-3 z-50`}
+      className={`fixed top-3 right-3 z-20`}
       checked={checked}
       onCheckedChange={handleChange}
     />

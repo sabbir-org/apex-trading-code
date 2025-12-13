@@ -1,8 +1,8 @@
+import { Input } from "@/components";
 import { action } from "@/lib/constants";
 import { today } from "@/lib/utils";
 import { useCustomerStore, useExtraStore, useModalStore } from "@/store";
 import { zodResolver } from "@hookform/resolvers/zod";
-import clsx from "clsx";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
@@ -38,22 +38,17 @@ const MakePayment = ({ args }) => {
   return (
     <div>
       <form onSubmit={handleSubmit(onSubmit)} className={`space-y-4`}>
-        <div className={`flex flex-col gap-y-2`}>
-          <label htmlFor="amount">Amount</label>
-          <input
-            className={clsx(`h-8 rounded border px-2 outline-none`, {
-              "focus:border-red-300 focus:bg-red-50/30": errors.amount,
-              "focus:border-blue-300 focus:bg-blue-50/30": !errors.amount
-            })}
-            type="text"
-            placeholder="amount"
-            {...register("amount", { valueAsNumber: true })}
-          />
-        </div>
+        <Input
+          label="Amount"
+          error={!!errors.amount}
+          type="text"
+          placeholder="amount"
+          {...register("amount", { valueAsNumber: true })}
+        />
 
         <button
           type="submit"
-          className={`h-8 w-full rounded border border-blue-400 text-blue-600 outline-none`}
+          className={`h-8 w-full rounded border border-blue-400 text-blue-600 outline-none dark:border-zinc-700 dark:text-blue-400`}
         >
           pay
         </button>

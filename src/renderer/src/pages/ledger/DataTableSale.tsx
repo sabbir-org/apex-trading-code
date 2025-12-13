@@ -72,7 +72,10 @@ export function DataTableSale<Sale extends TSale, TValue>({
 
       {menuHook.openMenuId === selectedId && (
         <Menu hook={menuHook}>
-          <button className={`h-8 rounded hover:bg-gray-100`} onClick={handleShowDeleteWarning}>
+          <button
+            className={`h-8 rounded hover:bg-gray-100 hover:dark:bg-zinc-700/60`}
+            onClick={handleShowDeleteWarning}
+          >
             Delete
           </button>
         </Menu>

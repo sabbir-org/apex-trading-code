@@ -1,10 +1,10 @@
 import { action } from "@/lib/constants";
 import AddCustomer from "@/pages/customer/AddCustomer";
 import AddProduct from "@/pages/product/AddProduct";
+import EditSale from "@/pages/sale/EditSale";
 import AddSupplier from "@/pages/supplier/AddSupplier";
 import { useSheetStore } from "@/store";
 import style from "./css/sheet.module.css";
-import EditSale from "@/pages/sale/EditSale";
 
 function Sheet() {
   const { openSheetId, sheetProps } = useSheetStore();
@@ -37,12 +37,11 @@ function Template({ children }: Props) {
   return (
     <div
       data-state={isClosing ? "closing" : "open"}
-      className={`fixed inset-0 z-10 flex cursor-default justify-end bg-gray-500/10 p-2 ${openSheetId && style.show_sheet} ${isClosing && style.hide_sheet}`}
+      className={`fixed inset-0 z-20 flex cursor-default justify-end bg-gray-500/10 p-2 dark:bg-zinc-900/30 ${openSheetId && style.show_sheet} ${isClosing && style.hide_sheet}`}
       onMouseDown={closeSheet}
-      // onContextMenu={(e) => e.stopPropagation()}
     >
       <div
-        className={`w-[500px] overflow-y-auto overscroll-contain rounded-lg bg-white p-8 shadow-md ${openSheetId && style.wraper_show} ${isClosing && style.wraper_hide}`}
+        className={`w-[500px] overflow-y-auto overscroll-contain rounded-lg bg-white p-8 shadow-md dark:bg-zinc-800 ${openSheetId && style.wraper_show} ${isClosing && style.wraper_hide}`}
         onMouseDown={(e) => e.stopPropagation()}
       >
         {children}

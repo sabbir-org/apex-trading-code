@@ -2,7 +2,7 @@ import { Input, Options, Subtitle, Title } from "@/components";
 import { DatePicker } from "@/components/ui/datePicker";
 import { action, paymentOptions } from "@/lib/constants";
 import { htmlToPdf } from "@/lib/htmlToPdf";
-import { today } from "@/lib/utils";
+import { fmtd, today } from "@/lib/utils";
 import {
   useModalStore,
   useProductStore,
@@ -115,12 +115,14 @@ const NewPurchase = () => {
   };
 
   const printPdfHandler = () => {
-    const { supplier, serial } = formData;
+    const { supplier, serial, billingDate } = formData;
     const name = supplier
-      ? `${serial}-${supplier.name.toLowerCase()}-${supplier.identifier.toLowerCase()}`
+      ? `${serial}-${supplier.name.toLowerCase()}-${supplier.identifier.toLowerCase()}-${fmtd(billingDate)}`
       : "retail";
     reset();
+    pdfRef.current?.classList.add("text-black", "text-xs");
     htmlToPdf(name, pdfRef);
+    pdfRef.current?.classList.remove("text-black", "text-xs");
   };
 
   return (

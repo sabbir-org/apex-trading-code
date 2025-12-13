@@ -1,7 +1,7 @@
+import { Input } from "@/components";
 import { useCustomerStore } from "@/store";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { TCustomer } from "@shared/models";
-import { clsx } from "clsx";
 import { useForm } from "react-hook-form";
 import { v4 } from "uuid";
 import { z } from "zod";
@@ -46,63 +46,43 @@ const AddCustomer = () => {
 
   return (
     <div>
-      <p className={`font-medium text-gray-800`}>Add New Customer</p>
+      <p className={`font-medium text-gray-800 dark:text-zinc-400`}>Add New Customer</p>
       <form onSubmit={handleSubmit(onSubmit)} className={`mt-6 space-y-4`}>
-        <div className={`flex flex-col gap-y-2`}>
-          <label htmlFor="name">Full Name</label>
-          <input
-            className={clsx(`h-8 rounded border px-2 outline-none`, {
-              "focus:border-red-300 focus:bg-red-50/30": errors.name,
-              "focus:border-blue-300 focus:bg-blue-50/30": !errors.name
-            })}
-            type="text"
-            placeholder="Enter customer name"
-            {...register("name")}
-          />
-        </div>
+        <Input
+          label="Full Name"
+          error={!!errors.name}
+          type="text"
+          placeholder="Enter customer name"
+          {...register("name")}
+        />
 
-        <div className={`flex flex-col gap-y-2`}>
-          <label htmlFor="phone">Contact</label>
-          <input
-            className={clsx(`h-8 rounded border px-2 outline-none`, {
-              "focus:border-red-300 focus:bg-red-50/30": errors.phone,
-              "focus:border-blue-300 focus:bg-blue-50/30": !errors.phone
-            })}
-            type="text"
-            placeholder="Enter phone number"
-            {...register("phone")}
-          />
-        </div>
+        <Input
+          label="Contact"
+          error={!!errors.phone}
+          type="text"
+          placeholder="Enter phone number"
+          {...register("phone")}
+        />
 
-        <div className={`flex flex-col gap-y-2`}>
-          <label htmlFor="address">Address</label>
-          <input
-            className={clsx(`h-8 rounded border px-2 outline-none`, {
-              "focus:border-red-300 focus:bg-red-50/30": errors.address,
-              "focus:border-blue-300 focus:bg-blue-50/30": !errors.address
-            })}
-            type="text"
-            placeholder="Enter address"
-            {...register("address")}
-          />
-        </div>
+        <Input
+          label="Address"
+          error={!!errors.address}
+          type="text"
+          placeholder="Enter address"
+          {...register("address")}
+        />
 
-        <div className={`flex flex-col gap-y-2`}>
-          <label htmlFor="identifier">Unique Identifier</label>
-          <input
-            className={clsx(`h-8 rounded border px-2 outline-none`, {
-              "focus:border-red-300 focus:bg-red-50/30": errors.identifier,
-              "focus:border-blue-300 focus:bg-blue-50/30": !errors.identifier
-            })}
-            type="text"
-            placeholder="Enter identifier"
-            {...register("identifier")}
-          />
-        </div>
+        <Input
+          label="Identifier"
+          error={!!errors.identifier}
+          type="text"
+          placeholder="Enter identifier"
+          {...register("identifier")}
+        />
 
         <button
           type="submit"
-          className={`h-8 w-full cursor-pointer rounded border border-blue-300 text-blue-600`}
+          className={`h-8 w-full rounded border border-blue-300 text-blue-600 dark:border-zinc-700 dark:text-blue-400`}
         >
           Add customer
         </button>
