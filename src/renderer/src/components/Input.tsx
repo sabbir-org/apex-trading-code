@@ -10,7 +10,7 @@ interface InputProps extends React.ComponentProps<"input"> {
 
 const Input: React.FC<InputProps> = ({ className, label, require, error, ...props }) => {
   return (
-    <div className={`flex flex-col gap-y-2 w-full`}>
+    <div className={`flex w-full flex-col gap-y-2`}>
       {label && (
         <label htmlFor={label}>
           {label}{" "}
@@ -21,10 +21,11 @@ const Input: React.FC<InputProps> = ({ className, label, require, error, ...prop
       <input
         type="text"
         className={cn(
-          `h-8 rounded border px-2 outline-none dark:bg-zinc-800/100`,
+          `h-8 rounded border px-2 outline-none dark:bg-zinc-800`,
           clsx({
-            "focus:border-red-300 focus:bg-red-50/30 focus:dark:border-red-800": error,
-            "focus:border-blue-300 focus:bg-blue-50/30 focus:dark:border-zinc-700 focus:dark:bg-zinc-800/20":
+            "focus:border-red-300 focus:bg-red-50/30 focus:dark:border-red-800 dark:focus:bg-red-700/10":
+              error,
+            "focus:border-blue-300 focus:bg-blue-50/30 focus:dark:border-zinc-500 focus:dark:bg-zinc-700/30":
               !error
           }),
           className

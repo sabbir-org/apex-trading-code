@@ -131,7 +131,7 @@ const NewSale = () => {
   return (
     <div className={`flex gap-x-2`}>
       <div className={`w-[40%]`}>
-        <div className={`mt-2 mb-8`} onClick={printPdfHandler}>
+        <div className={`mt-2 mb-8`}>
           <Title>New Sale</Title>
           <Subtitle>create new bill</Subtitle>
         </div>
