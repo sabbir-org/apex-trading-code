@@ -69,6 +69,8 @@ type TAuthResponse = {
 };
 
 export async function verify(): Promise<TAuthResponse> {
+  if (is.dev) return { success: false, message: "Development mode", data: null };
+
   let savedTokens = loadTokens();
   if (!savedTokens) {
     const res = await login();

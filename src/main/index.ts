@@ -29,7 +29,7 @@ import { getSuppliers, trashSupplier, updateSupplier } from "./lib/localdb/dbSup
 import { autoUpdater } from "electron-updater";
 import { patch } from "./lib/localdb/dbPatch";
 import { getDataBase, reloadDatabase } from "./lib/localdb/main";
-import { hasNewUpdate } from "./lib/updater/handlers";
+import { hasNewUpdate, updateHandler } from "./lib/updater/handlers";
 
 export let mainWindow: BrowserWindow;
 function createWindow(): void {
@@ -105,33 +105,6 @@ function autoStart() {
   });
 }
 
-/** ---------------- Dev Mode Fake Update Simulator ----------------  */
-function simulateDevUpdate() {
-  if (!mainWindow) return;
-
-  setTimeout(() => mainWindow.webContents.send("update-status", "Checking for update..."), 1);
-
-  setTimeout(() => mainWindow.webContents.send("update-status", "Downloading..."), 2000);
-
-  let percent = 0;
-  setTimeout(() => {
-    const interval = setInterval(() => {
-      percent += 0.5;
-      mainWindow.webContents.send("download-progress", {
-        percent,
-        transferred: percent,
-        total: 100,
-        bytesPerSecond: 500
-      });
-
-      if (percent >= 100) {
-        clearInterval(interval);
-        mainWindow.webContents.send("update-status", "Update now");
-      }
-    }, 50);
-  }, 2000);
-}
-
 /** ---------------- Backup control ---------------- */
 async function periodicBackupCheck() {
   const db = await getDataBase();
@@ -173,8 +146,17 @@ autoUpdater.on("download-progress", (progressObj) => {
   mainWindow.webContents.send("download-progress", progressObj);
 });
 
+let notifyTimer: NodeJS.Timeout | null = null;
+
 autoUpdater.on("update-downloaded", () => {
-  mainWindow.webContents.send("update-status", "Update now");
+  if (notifyTimer) return;
+  notifyTimer = setTimeout(
+    () => {
+      mainWindow.webContents.send("update-status", "Update downloaded.");
+      notifyTimer = null;
+    },
+    1000 * 60 * 60 * 24
+  );
 });
 
 /** ---------------------------- Handlers ------------------------- */
@@ -189,10 +171,10 @@ app.whenReady().then(() => {
   /** --------------------- Electron updater -----------------------------------*/
   ipcMain.handle("patch", async (_, data) => await patch(data));
   ipcMain.handle("hasNewUpdate", async () => await hasNewUpdate());
-  ipcMain.handle("checkForUpdates", () => {
-    is.dev ? simulateDevUpdate() : autoUpdater.checkForUpdates();
-  });
   ipcMain.handle("restartApp", () => autoUpdater.quitAndInstall());
+  /*   ipcMain.handle("checkForUpdates", async () =>
+    is.dev ? simulateDevUpdate() : autoUpdater.checkForUpdates()
+  ); */
 
   /** --------------------- Products -----------------------------------*/
   ipcMain.handle("getProducts", async () => await getProducts());
@@ -243,9 +225,11 @@ app.whenReady().then(() => {
   ipcMain.handle("verify", async () => await verify());
   ipcMain.handle("reloadDatabase", async () => await reloadDatabase());
 
+  /** --------------------- Misc ------------------------------------- */
+
   createWindow();
   !is.dev && autoStart();
-  // verify().catch(console.error)
+  updateHandler();
 
   app.on("activate", function () {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();
@@ -260,5 +244,9 @@ app.on("window-all-closed", () => {
     app.quit();
   }
 });
+
+// powerMonitor.on("resume", () => {
+//   maybeNotifyUpdate();
+// });
 // In this file you can include the rest of your app's specific main process
 // code. You can also put them in separate files and require them here.

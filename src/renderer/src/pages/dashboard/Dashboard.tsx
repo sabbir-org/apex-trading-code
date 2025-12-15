@@ -113,7 +113,7 @@ const Dashboard = () => {
         | total today
         |--------------------------------------------------
         */
-          className={`space-y-3`}
+          className={`grid gap-3`}
         >
           {todayData.map((data, index) => {
             return (
@@ -135,7 +135,7 @@ const Dashboard = () => {
         | total all time
         |--------------------------------------------------
         */
-          className={`space-y-3`}
+          className={`grid gap-3`}
         >
           {allTimeData.map((data, index) => {
             return (
@@ -179,15 +179,6 @@ const Dashboard = () => {
                 type="text"
                 error={!!errors.name}
                 className={`w-full`}
-                // className={clsx(
-                //   `h-8 w-[40%] rounded border bg-white px-2 outline-none dark:bg-zinc-800`,
-                //   {
-                //     "focus:border-red-300 focus:bg-red-50/30 dark:focus:border-red-900":
-                //       errors.name,
-                //     "focus:border-blue-300 focus:bg-blue-50/30 focus:dark:border-blue-300/40":
-                //       !errors.name
-                //   }
-                // )}
                 placeholder="enter expense"
                 {...register("name")}
               />
@@ -195,15 +186,6 @@ const Dashboard = () => {
                 type="text"
                 error={!!errors.amount}
                 className={`w-full`}
-                // className={clsx(
-                //   `h-8 w-[40%] rounded border bg-white px-2 outline-none dark:bg-zinc-800`,
-                //   {
-                //     "focus:border-red-300 focus:bg-red-50/30 dark:focus:border-red-900":
-                //       errors.amount,
-                //     "focus:border-blue-300 focus:bg-blue-50/30 focus:dark:border-blue-300/40":
-                //       !errors.amount
-                //   }
-                // )}
                 placeholder="enter amount"
                 {...register("amount", { valueAsNumber: true })}
               />
@@ -211,7 +193,7 @@ const Dashboard = () => {
                 type="submit"
                 className={`h-8 w-[70px] cursor-pointer rounded border border-blue-400 outline-none dark:border-zinc-700`}
               >
-                <Plus className={`mx-auto h-5 w-5 text-blue-600 dark:text-blue-400`}></Plus>
+                <Plus className={`mx-auto h-5 w-5 text-blue-600 dark:text-sky-400`}></Plus>
               </button>
             </form>
 

@@ -54,7 +54,7 @@ const Restock = ({ args }) => {
 
         <button
           type="submit"
-          className={`h-8 w-full rounded border border-blue-300 text-blue-600 dark:border-zinc-700 dark:text-blue-400`}
+          className={`h-8 w-full rounded border border-blue-300 text-blue-600 dark:border-zinc-700 dark:text-sky-400`}
         >
           update
         </button>

@@ -32,13 +32,13 @@ const Toast = ({}: Props) => {
       {status === "error" ? (
         <CircleX size={18} className={`text-red-600 dark:text-red-400`} />
       ) : status === "success" ? (
-        <CheckCircle size={18} className={`text-blue-600 dark:text-blue-400`} />
+        <CheckCircle size={18} className={`text-blue-600 dark:text-sky-400`} />
       ) : status === "info" ? (
-        <Info size={18} className={`text-blue-600 dark:text-blue-400`}></Info>
+        <Info size={18} className={`text-blue-600 dark:text-sky-400`}></Info>
       ) : null}
       <span className={`text-gray-600 dark:text-gray-400`}>{toastContent}</span>
       <div
-        className={`absolute bottom-0 left-0 h-[2px] ${status === "error" ? "bg-red-600 dark:bg-red-400" : "bg-blue-600 dark:bg-blue-400"} `}
+        className={`absolute bottom-0 left-0 h-[2px] ${status === "error" ? "bg-red-600 dark:bg-red-400" : "bg-blue-600 dark:bg-sky-400"} `}
         style={{ width: width <= 0 ? 0 : width }}
       ></div>
     </div>

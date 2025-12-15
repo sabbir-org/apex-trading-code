@@ -1,6 +1,6 @@
 {
   "name": "apex-trading",
-  "version": "2.3.1",
+  "version": "2.2.4",
   "description": "apex trading co",
   "main": "./out/main/index.js",
   "author": "Groot Technologies",
@@ -103,7 +103,8 @@
     },
     "nsis": {
       "uninstallDisplayName": "Apex Trading",
-      "deleteAppDataOnUninstall": true
+      "deleteAppDataOnUninstall": true,
+      "createDesktopShortcut": false
     },
     "publish": [
       {

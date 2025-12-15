@@ -137,7 +137,9 @@ const Invoice = ({ saleData, pdfRef }) => {
         </div>
 
         <div className={`relative`}>
-          <p className={`mt-4 w-fit border-t border-[#a7a7a7] px-4`}>Apex Trading Authorized</p>
+          <p className={`mt-4 w-fit border-t border-dashed border-[#7c7c7c] px-4`}>
+            Apex Trading Authorized
+          </p>
         </div>
       </div>
       {/* 

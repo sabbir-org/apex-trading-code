@@ -65,7 +65,7 @@ const Supplier = () => {
             onClick={handleAddSupplier}
             className={`flex h-full items-center gap-x-2 border-r px-4 hover:bg-gray-100 hover:dark:bg-zinc-700`}
           >
-            <CirclePlus size={18} className={`text-blue-600 dark:text-blue-400`}></CirclePlus>
+            <CirclePlus size={18} className={`text-blue-600 dark:text-sky-400`}></CirclePlus>
             <span className={`mt-0.5`}>Add New Supplier</span>
           </button>
         )}

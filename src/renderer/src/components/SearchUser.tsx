@@ -47,7 +47,7 @@ const SearchUser = ({ args }) => {
         className={`absolute top-4 right-4 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-blue-50 dark:bg-zinc-700`}
         onClick={handleAddNewUser}
       >
-        <Plus className={`h-4 w-4 text-blue-600 dark:text-blue-400`}></Plus>
+        <Plus className={`h-4 w-4 text-blue-600 dark:text-sky-400`}></Plus>
       </button>
 
       <div className={`mt-2`}>

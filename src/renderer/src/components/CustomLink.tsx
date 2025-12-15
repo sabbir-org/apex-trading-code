@@ -14,16 +14,16 @@ const CustomLink = ({ children, to }: CustomLinkProps) => {
       className={`${match ? "" : ""} flex items-center gap-x-2 rounded-md p-2 outline-none`}
     >
       <span
-        className={`absolute left-2 h-0 w-1 rounded bg-blue-600 transition-all duration-[350ms] dark:bg-blue-400 ${match && "h-6"}`}
+        className={`absolute left-2 h-0 w-1 rounded bg-blue-600 transition-all duration-[350ms] dark:bg-sky-400 ${match && "h-6"}`}
       ></span>
 
       <span
-        className={`${match ? "text-blue-600 dark:text-blue-400" : "text-gray-600 dark:text-gray-400"}`}
+        className={`${match ? "text-blue-600 dark:text-sky-400" : "text-gray-600 dark:text-gray-400"}`}
       >
         {children}
       </span>
       <span
-        className={`${match ? "text-blue-600 dark:text-blue-400" : "text-gray-600 dark:text-gray-400"}`}
+        className={`${match ? "text-blue-600 dark:text-sky-400" : "text-gray-600 dark:text-gray-400"}`}
       >
         {""}
         {(to.slice(1) || "Dashboard").slice(0, 1).toUpperCase() +

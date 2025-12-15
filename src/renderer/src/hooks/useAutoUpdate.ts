@@ -8,10 +8,12 @@ interface DownloadProgress {
   bytesPerSecond: number;
 }
 
+/**
+ * not used hook
+ */
 export const useAutoUpdate = () => {
   const [status, setStatus] = useState<string>("");
   const [progress, setProgress] = useState<DownloadProgress | null>(null);
-
 
   const lastUpdateRef = useRef<number>(0); // for throttle
   const { notify } = useNotifyStore();
@@ -34,7 +36,6 @@ export const useAutoUpdate = () => {
       }
     });
   }, []);
-
 
   const restartApp = () => {
     window.context.restartApp();

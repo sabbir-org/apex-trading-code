@@ -76,7 +76,7 @@ export function DataTable<Product extends TProduct, TValue>({
               className={`flex h-8 items-center justify-between rounded px-2 hover:bg-gray-100 hover:dark:bg-zinc-700/60`}
               onClick={handleRestock}
             >
-              restock <PlusCircle className={`h-4 w-4 text-blue-600 dark:text-blue-400`}></PlusCircle>
+              restock <PlusCircle className={`h-4 w-4 text-blue-600 dark:text-sky-400`}></PlusCircle>
             </button>
             <button
               className={`flex h-8 items-center justify-between rounded px-2 hover:bg-gray-100 hover:dark:bg-zinc-700/60`}

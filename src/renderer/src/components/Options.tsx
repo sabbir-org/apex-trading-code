@@ -62,7 +62,7 @@ const Options: React.FC<Props> = ({
             >
               {option}
 
-              {selectedOptions.includes(option) && <Check className={`h-[15px] w-[15px]`}></Check>}
+              {selectedOptions.includes(option) && <Check className={`h-[15px] w-[15px] text-blue-600 dark:text-sky-400`}></Check>}
             </span>
           ))}
         </Menu>

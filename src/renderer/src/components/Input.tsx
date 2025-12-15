@@ -14,7 +14,7 @@ const Input: React.FC<InputProps> = ({ className, label, require, error, ...prop
       {label && (
         <label htmlFor={label}>
           {label}{" "}
-          {require && <span className={`font-bold text-blue-600 dark:text-blue-400`}>*</span>}
+          {require && <span className={`font-bold text-blue-600 dark:text-sky-400`}>*</span>}
         </label>
       )}
 

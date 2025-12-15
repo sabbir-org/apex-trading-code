@@ -10,7 +10,7 @@ function Table({ className, ...props }: React.ComponentProps<"table">) {
 
 function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
   return (
-    <thead className={cn(`sticky top-0 bg-white dark:bg-zinc-800 outline outline-zinc-200 dark:outline-zinc-600`, className)} {...props} />
+    <thead className={cn(`sticky top-0 bg-white dark:bg-zinc-800 outline outline-zinc-200 dark:outline-zinc-700`, className)} {...props} />
   );
 }
 

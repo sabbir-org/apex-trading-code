@@ -26,7 +26,7 @@ const DeleteWarning = ({ args }) => {
       <h2 className={`mt-2 text-lg font-medium`}>Delete {args.title}?</h2>
       <p className={`mt-2 w-[80%] text-center`}>
         To confirm {args.title} deletion, type{" "}
-        <span className={`text-blue-600 dark:text-blue-400`}>'{word}'</span> in the box below
+        <span className={`text-blue-600 dark:text-sky-400`}>'{word}'</span> in the box below
       </p>
       <Input
         className={`w-[80%] mx-auto mt-2`}
@@ -39,7 +39,7 @@ const DeleteWarning = ({ args }) => {
         placeholder="confirmation text"
       />
       <button
-        className={`mt-4 h-8 w-[100px] rounded border border-blue-400 text-blue-600 outline-none dark:border-zinc-700 dark:text-blue-400`}
+        className={`mt-4 h-8 w-[100px] rounded border border-blue-400 text-blue-600 outline-none dark:border-zinc-700 dark:text-sky-400`}
         onClick={handleAction}
       >
         Ok

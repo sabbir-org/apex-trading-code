@@ -48,7 +48,7 @@ const MakePayment = ({ args }) => {
 
         <button
           type="submit"
-          className={`h-8 w-full rounded border border-blue-400 text-blue-600 outline-none dark:border-zinc-700 dark:text-blue-400`}
+          className={`h-8 w-full rounded border border-blue-400 text-blue-600 outline-none dark:border-zinc-700 dark:text-sky-400`}
         >
           pay
         </button>

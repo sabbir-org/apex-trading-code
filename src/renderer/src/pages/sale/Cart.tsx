@@ -48,7 +48,7 @@ const Cart = ({ args }) => {
         className={`absolute top-4 right-4 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-blue-50 dark:bg-zinc-700`}
         onClick={handleAddNewProduct}
       >
-        <Plus className={`h-4 w-4 text-blue-600 dark:text-blue-400`}></Plus>
+        <Plus className={`h-4 w-4 text-blue-600 dark:text-sky-400`}></Plus>
       </button>
 
       <div className={`mt-2`}>
@@ -71,7 +71,7 @@ const Cart = ({ args }) => {
             return (
               <div
                 key={item.id}
-                className={`grid min-h-9 grid-cols-8 items-center gap-x-2 rounded border-b px-2 hover:bg-gray-50 dark:hover:bg-zinc-700/20 ${matchedProduct ? "text-blue-600 dark:text-blue-400" : ""}`}
+                className={`grid min-h-9 grid-cols-8 items-center gap-x-2 rounded border-b px-2 hover:bg-gray-50 dark:hover:bg-zinc-700/20 ${matchedProduct ? "text-blue-600 dark:text-sky-400" : ""}`}
                 onMouseDown={() => updateCart(item)}
               >
                 <p className={`col-span-2 flex items-center gap-x-2`}>
@@ -137,13 +137,13 @@ const Cart = ({ args }) => {
 
       <div className={`mt-4 flex justify-between space-x-2`}>
         <button
-          className={`cursor-pointer text-blue-600 underline dark:text-blue-400`}
+          className={`cursor-pointer text-blue-600 underline dark:text-sky-400`}
           onClick={clearCart}
         >
           Reset
         </button>
         <button
-          className={`h-8 w-[150px] cursor-pointer rounded border border-blue-400 font-medium text-blue-600 dark:border-zinc-700 dark:text-blue-400`}
+          className={`h-8 w-[150px] cursor-pointer rounded border border-blue-400 font-medium text-blue-600 dark:border-zinc-700 dark:text-sky-400`}
           onClick={handleConfirm}
         >
           Add

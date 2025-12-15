@@ -91,26 +91,26 @@ const CustomerDetails = () => {
 
       <div className={`mt-2 flex w-[250px]`}>
         <p className={`w-1/2`}>Total Purchase</p>
-        <p className={`text-blue-600 before:mr-1 before:content-[':'] dark:text-blue-400`}>
+        <p className={`text-blue-600 before:mr-1 before:content-[':'] dark:text-sky-400`}>
           {bdt(customer.totalPurchase)}
         </p>
       </div>
       <div className={`flex w-[250px]`}>
         <p className={`w-1/2`}>Total Paid</p>
-        <p className={`text-blue-600 before:mr-1 before:content-[':'] dark:text-blue-400`}>
+        <p className={`text-blue-600 before:mr-1 before:content-[':'] dark:text-sky-400`}>
           {bdt(customer.totalPaid)}
         </p>
       </div>
 
       <div className={`flex w-[250px]`}>
         <p className={`w-1/2`}>Total Due</p>
-        <p className={`text-blue-600 before:mr-1 before:content-[':'] dark:text-blue-400`}>
+        <p className={`text-blue-600 before:mr-1 before:content-[':'] dark:text-sky-400`}>
           {bdt(customer.totalPurchase - customer.totalPaid)}
         </p>
       </div>
 
       <div className={`flex w-full justify-between`}>
-        <button className={`my-2 text-blue-500 dark:text-blue-400 underline`} onClick={handleMakePayment}>
+        <button className={`my-2 text-blue-500 dark:text-sky-400 underline`} onClick={handleMakePayment}>
           Make payment
         </button>
         <div className={`flex gap-x-4`}>
@@ -118,13 +118,13 @@ const CustomerDetails = () => {
             className={`flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-blue-300 dark:border-zinc-600`}
             onClick={handleEditSaleClick}
           >
-            <Pen className={`h-4 w-4 text-blue-600 dark:text-blue-400`}></Pen>
+            <Pen className={`h-4 w-4 text-blue-600 dark:text-sky-400`}></Pen>
           </button>
           <button
             className={`flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-blue-300 dark:border-zinc-600`}
             onClick={() => navigate(-1)}
           >
-            <X className={`h-4 w-4 text-blue-600 dark:text-blue-400`}></X>
+            <X className={`h-4 w-4 text-blue-600 dark:text-sky-400`}></X>
           </button>
         </div>
       </div>

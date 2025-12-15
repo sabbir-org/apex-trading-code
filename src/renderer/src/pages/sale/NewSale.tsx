@@ -198,7 +198,7 @@ const NewSale = () => {
 
           <div className={`flex flex-col gap-y-2`}>
             <label htmlFor="products">
-              Products <span className={`font-bold text-blue-600 dark:text-blue-400`}>*</span>
+              Products <span className={`font-bold text-blue-600 dark:text-sky-400`}>*</span>
             </label>
             <button
               type="button"
@@ -220,7 +220,7 @@ const NewSale = () => {
             <label htmlFor="paymentOption">
               Payment Option{" "}
               {!formData.customer && (
-                <span className={`font-bold text-blue-600 dark:text-blue-400`}>*</span>
+                <span className={`font-bold text-blue-600 dark:text-sky-400`}>*</span>
               )}
             </label>
             <Options
@@ -259,7 +259,7 @@ const NewSale = () => {
 
           <button
             type="submit"
-            className={`mt-2 h-8 cursor-pointer rounded border border-blue-400 px-4 text-blue-600 dark:border-zinc-700 dark:text-blue-400`}
+            className={`mt-2 h-8 cursor-pointer rounded border border-blue-400 px-4 text-blue-600 dark:border-zinc-700 dark:text-sky-400`}
           >
             Confirm Sale
           </button>
