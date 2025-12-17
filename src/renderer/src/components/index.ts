@@ -4,6 +4,7 @@ export { default as CustomLink } from "./CustomLink";
 export { default as DarkToggle } from "./DarkToggle";
 export { default as Frame } from "./Frame";
 export { default as Input } from "./Input";
+export { default as License } from "./License";
 export { default as Menu } from "./Menu";
 export { default as MiniToast } from "./MiniToast";
 export { default as Modal } from "./Modal";

@@ -27,6 +27,7 @@ import { getSales, trashSale, updateSale } from "./lib/localdb/dbSale";
 import { getSuppliers, trashSupplier, updateSupplier } from "./lib/localdb/dbSupplier";
 
 import { autoUpdater } from "electron-updater";
+import { verifyLicense } from "./lib/localdb/dbLicense";
 import { patch } from "./lib/localdb/dbPatch";
 import { getDataBase, reloadDatabase } from "./lib/localdb/main";
 import { hasNewUpdate, updateHandler } from "./lib/updater/handlers";
@@ -224,6 +225,9 @@ app.whenReady().then(() => {
   ipcMain.handle("login", async () => await login());
   ipcMain.handle("verify", async () => await verify());
   ipcMain.handle("reloadDatabase", async () => await reloadDatabase());
+
+  /** --------------------- License ------------------------------------- */
+  ipcMain.handle("verifyLicense", async () => await verifyLicense());
 
   /** --------------------- Misc ------------------------------------- */
 

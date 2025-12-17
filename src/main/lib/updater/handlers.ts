@@ -60,8 +60,6 @@ export function simulateDevUpdate() {
 
 /** ---------------- AutoUpdater Control ---------------- */
 export async function updateHandler() {
-  // autoUpdater.autoInstallOnAppQuit = false;
-
   is.dev ? simulateDevUpdate() : autoUpdater.checkForUpdates();
   setInterval(() => autoUpdater.checkForUpdates(), 1000 * 60 * 60 * 6);
 }

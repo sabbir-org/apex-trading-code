@@ -90,6 +90,10 @@ declare global {
       restartApp: () => void;
       onUpdateStatus: (callback: (event: any, message: string) => void) => void;
       onDownloadProgress: (callback: (event: any, progress: any) => void) => void;
+
+      /** --------------------- License ------------------------------------- */
+
+      verifyLicense: () => Promise<{success: boolean, message: string, code: number}>
     };
   }
 }

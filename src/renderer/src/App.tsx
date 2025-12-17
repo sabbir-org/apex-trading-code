@@ -1,7 +1,7 @@
 import { WandSparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Route, Routes } from "react-router";
-import { Frame, Notification } from "./components";
+import { Frame, License, Notification } from "./components";
 import { useFix } from "./hooks";
 import {
   Customer,
@@ -21,9 +21,16 @@ function App() {
   const {} = useFix();
   const [status, setStatus] = useState<string>("");
 
+  const [licenseData, setLicenseData] = useState<{
+    success: boolean;
+    message: string;
+    code: number;
+  }>();
+
   useEffect(() => {
     (async () => {
-      await window.context.reloadDatabase();
+      const res = await window.context.verifyLicense();
+      setLicenseData(res);
     })();
     useExtraStore.getState().fetchAll();
     useThemeStore.getState().loadTheme();
@@ -32,6 +39,10 @@ function App() {
       setStatus(message);
     });
   }, []);
+
+  if (!licenseData) return <div>Loading...</div>;
+
+  if (!licenseData?.success) return <License data={licenseData} />;
 
   return (
     <Frame>

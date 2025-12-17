@@ -78,7 +78,10 @@ try {
     checkForUpdates: () => ipcRenderer.invoke("checkForUpdates"),
     restartApp: () => ipcRenderer.invoke("restartApp"),
     onUpdateStatus: (callback) => ipcRenderer.on("update-status", callback),
-    onDownloadProgress: (callback) => ipcRenderer.on("download-progress", callback)
+    onDownloadProgress: (callback) => ipcRenderer.on("download-progress", callback),
+
+    /** --------------------- License ------------------------------------- */
+    verifyLicense: () => ipcRenderer.invoke("verifyLicense")
   });
 } catch (error) {
   console.error(error);
