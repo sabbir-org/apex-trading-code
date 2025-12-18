@@ -81,7 +81,9 @@ try {
     onDownloadProgress: (callback) => ipcRenderer.on("download-progress", callback),
 
     /** --------------------- License ------------------------------------- */
-    verifyLicense: () => ipcRenderer.invoke("verifyLicense")
+    getBiosUUID: () => ipcRenderer.invoke("getBiosUUID"),
+    checkLicense: () => ipcRenderer.invoke("checkLicense"),
+    verifyLicense: (key: string) => ipcRenderer.invoke("verifyLicense", key)
   });
 } catch (error) {
   console.error(error);

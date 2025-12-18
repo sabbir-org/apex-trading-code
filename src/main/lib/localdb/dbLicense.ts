@@ -1,3 +1,4 @@
+import { execSync } from "child_process";
 import crypto from "crypto";
 import { app } from "electron";
 import fs from "fs-extra";
@@ -32,6 +33,16 @@ export const getMeta = async () => {
   return meta;
 };
 
+export function getBiosUUID() {
+  try {
+    const stdout = execSync("wmic csproduct get UUID").toString();
+    const lines = stdout.split("\n").filter(Boolean);
+    return lines[1]?.trim(); // The UUID string
+  } catch {
+    return null;
+  }
+}
+
 export const loadLicense = async () => {
   const meta = await getMeta();
   return meta.data.license;
@@ -43,16 +54,7 @@ export const saveLicense = async (license: string) => {
   await meta.write();
 };
 
-export const verifyLicense = async () => {
-  const key = await loadLicense();
-
-  if (!key)
-    return {
-      success: false,
-      message: "License not found",
-      code: 0
-    };
-
+function verifier(key) {
   try {
     const decoded = JSON.parse(Buffer.from(key, "base64").toString());
     const { data, signature } = decoded;
@@ -66,15 +68,30 @@ export const verifyLicense = async () => {
       },
       Buffer.from(signature, "base64")
     );
-    if (!isValid) return false;
+
+    if (!isValid)
+      return {
+        success: false,
+        message: "Invalid license",
+        code: -2
+      };
 
     const payload = JSON.parse(data);
+
+    if (payload.biosId !== getBiosUUID())
+      return {
+        success: false,
+        message: "Invalid license",
+        code: -2
+      };
+
     if (new Date(payload.expiry) < new Date())
       return {
         success: false,
         message: "License expired",
         code: -1
       };
+
     return {
       success: true,
       message: "License valid",
@@ -83,8 +100,34 @@ export const verifyLicense = async () => {
   } catch (err) {
     return {
       success: false,
-      message: "Invalid license",
+      message: "Unable to verify license",
       code: -2
     };
+  }
+}
+
+export const checkLicense = async () => {
+  const key = await loadLicense();
+  if (!key) {
+    return {
+      success: false,
+      message: "License not found",
+      code: 0
+    };
+  }
+  return verifier(key);
+};
+
+export const verifyLicense = async (key: string) => {
+  const meta = await getMeta();
+  try {
+    const res = verifier(key);
+    if (res.success) {
+      meta.data.license = key;
+      await meta.write();
+    }
+    return res;
+  } catch (err) {
+    return { success: false, message: "Can not add license", code: -1 };
   }
 };

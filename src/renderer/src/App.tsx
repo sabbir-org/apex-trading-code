@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Route, Routes } from "react-router";
 import { Frame, License, Notification } from "./components";
 import { useFix } from "./hooks";
+import { TlicenseData } from "./lib/constants";
 import {
   Customer,
   Dashboard,
@@ -20,16 +21,15 @@ import { useThemeStore } from "./store/data/themeStore";
 function App() {
   const {} = useFix();
   const [status, setStatus] = useState<string>("");
-
-  const [licenseData, setLicenseData] = useState<{
-    success: boolean;
-    message: string;
-    code: number;
-  }>();
+  const [biosId, setBiosId] = useState<string | null>(null);
+  const [licenseData, setLicenseData] = useState<TlicenseData | null>(null);
 
   useEffect(() => {
     (async () => {
-      const res = await window.context.verifyLicense();
+      const biosId = await window.context.getBiosUUID();
+      setBiosId(biosId);
+      const res = await window.context.checkLicense();
+
       setLicenseData(res);
     })();
     useExtraStore.getState().fetchAll();
@@ -42,7 +42,8 @@ function App() {
 
   if (!licenseData) return <div>Loading...</div>;
 
-  if (!licenseData?.success) return <License data={licenseData} />;
+  if (!licenseData?.success)
+    return <License licenseData={licenseData} biosId={biosId} setLicenseData={setLicenseData} />;
 
   return (
     <Frame>

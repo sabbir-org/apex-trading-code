@@ -101,3 +101,9 @@ export const monthOptions: string[] = [
   "November",
   "December"
 ];
+
+export type TlicenseData = {
+  success: boolean;
+  message: string;
+  code: number;
+};

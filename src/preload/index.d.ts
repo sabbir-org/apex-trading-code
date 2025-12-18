@@ -93,7 +93,9 @@ declare global {
 
       /** --------------------- License ------------------------------------- */
 
-      verifyLicense: () => Promise<{success: boolean, message: string, code: number}>
+      getBiosUUID: () => Promise<string | null>;
+      checkLicense: () => Promise<{ success: boolean; message: string; code: number }>;
+      verifyLicense: (key: string) => Promise<{ success: boolean; message: string; code: number }>;
     };
   }
 }
