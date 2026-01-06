@@ -40,7 +40,7 @@ function Option({ state, options, setState = null, setValue = null }: Props) {
     <>
       <button
         ref={trigger}
-        onClick={(e) => showOption("show")}
+        onClick={() => showOption("show")}
         className={`font-medium text-blue-600 underline dark:text-sky-400`}
       >
         {options[state] || state}
