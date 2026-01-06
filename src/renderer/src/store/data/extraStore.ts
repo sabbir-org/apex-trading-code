@@ -14,7 +14,7 @@ type State = {
   collections: TCollection[];
   fetchExpenses: () => Promise<void>;
   getTodayExpense: () => TExpense[];
-  getExpenseForMonth: (month: number) => TExpense[];
+  getExpenseForMonth: (month: number, year: number) => TExpense[];
   updateExpense: (expense: TExpense) => Promise<void>;
   fetchCollections: () => Promise<void>;
   getTodayCollection: () => TCollection;
@@ -48,8 +48,11 @@ export const useExtraStore = create<State>((set, get) => ({
     );
   },
 
-  getExpenseForMonth: (month: number) => {
-    return get().expenses?.filter((expense) => new Date(expense.date).getMonth() === month);
+  getExpenseForMonth: (month, year) => {
+    return get().expenses?.filter(
+      (expense) =>
+        new Date(expense.date).getMonth() === month && new Date(expense.date).getFullYear() === year
+    );
   },
 
   updateExpense: async (expense: TExpense) => {

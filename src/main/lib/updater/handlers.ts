@@ -29,9 +29,9 @@ export async function hasNewUpdate() {
 export function simulateDevUpdate() {
   if (!mainWindow) return;
 
-  setTimeout(() => mainWindow.webContents.send("update-status", "Checking for update..."), 1);
+  setTimeout(() => mainWindow.webContents.send("update-status", "checking for update"), 1);
 
-  setTimeout(() => mainWindow.webContents.send("update-status", "Downloading..."), 2000);
+  setTimeout(() => mainWindow.webContents.send("update-status", "downloading"), 2000);
 
   let percent = 0;
   let timer: NodeJS.Timeout | null = null;
@@ -50,7 +50,7 @@ export function simulateDevUpdate() {
         clearInterval(interval);
         if (timer) return;
         timer = setTimeout(() => {
-          mainWindow.webContents.send("update-status", "Update now");
+          mainWindow.webContents.send("update-status", "update now");
           timer = null;
         }, 1000 * 10);
       }

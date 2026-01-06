@@ -39,6 +39,7 @@ type Action = {
     startupsync: string;
     autosync: string;
     delete: string;
+    release: string;
   };
 };
 
@@ -82,7 +83,8 @@ export const action: Action = {
     shortmemo: "short-memo",
     startupsync: "startup-sync",
     autosync: "auto-backup",
-    delete: "trash"
+    delete: "trash",
+    release: "release"
   }
 };
 
@@ -101,6 +103,15 @@ export const monthOptions: string[] = [
   "November",
   "December"
 ];
+
+export const yearOptions = () => {
+  const currentYear = new Date().getFullYear();
+  const years: number[] = [];
+  for (let i = 0; i < 10; i++) {
+    years.push(currentYear - i);
+  }
+  return years;
+};
 
 export type TlicenseData = {
   success: boolean;

@@ -62,7 +62,7 @@ function App() {
         <Route path="*" element={<h2>page not found</h2>} />
       </Routes>
 
-      {status.includes("Update now") && (
+      {status.includes("update now") && (
         <Notification className={`flex h-[140px] w-[400px] gap-x-2 px-4 py-6`}>
           <WandSparkles className={`h-5 w-5 text-blue-600 dark:text-sky-400`} />
           <div>

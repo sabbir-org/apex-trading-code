@@ -128,15 +128,15 @@ async function periodicBackupCheck() {
 /** ---------------- AutoUpdater Events ---------------- */
 
 autoUpdater.on("checking-for-update", () => {
-  mainWindow.webContents.send("update-status", "Checking for update...");
+  mainWindow.webContents.send("update-status", "checking for update");
 });
 
 autoUpdater.on("update-available", () => {
-  mainWindow.webContents.send("update-status", "Downloading...");
+  mainWindow.webContents.send("update-status", "downloading");
 });
 
 autoUpdater.on("update-not-available", () => {
-  mainWindow.webContents.send("update-status", "Update not available.");
+  mainWindow.webContents.send("update-status", "update not available.");
 });
 
 autoUpdater.on("error", (err) => {
@@ -153,7 +153,7 @@ autoUpdater.on("update-downloaded", () => {
   if (notifyTimer) return;
   notifyTimer = setTimeout(
     () => {
-      mainWindow.webContents.send("update-status", "Update downloaded.");
+      mainWindow.webContents.send("update-status", "update now");
       notifyTimer = null;
     },
     1000 * 60 * 60 * 24

@@ -1,4 +1,5 @@
+export { useAutoUpdate } from "./useAutoUpdate";
 export { useFilter } from "./useFilter";
-export {useMenu} from "./useMenu";
-export {useAutoUpdate} from "./useAutoUpdate";
-export {useFix} from "./useFix";
+export { useFix } from "./useFix";
+export { useMenu } from "./useMenu";
+export { useOption } from "./useOption";

@@ -1,5 +1,5 @@
 import { Input, Option, Subtitle, Title } from "@/components";
-import { monthOptions } from "@/lib/constants";
+import { monthOptions, yearOptions } from "@/lib/constants";
 import { bdt, today } from "@/lib/utils";
 import {
   useCustomerStore,
@@ -33,6 +33,7 @@ const Dashboard = () => {
   const { getTodayExpense, updateExpense, getExpenseForMonth, getTodayCollection } =
     useExtraStore();
   const [expenseMonth, setExpenseMonth] = useState(new Date().getMonth());
+  const [expenseYear, setExpenseYear] = useState(new Date().getFullYear());
 
   const {
     handleSubmit,
@@ -152,12 +153,19 @@ const Dashboard = () => {
           })}
 
           <div
-            className={`relative space-y-4 rounded border p-4 shadow shadow-gray-100 dark:bg-zinc-800 dark:shadow-none`}
+            className={`relative space-y-4 space-x-1 rounded border p-4 shadow shadow-gray-100 dark:bg-zinc-800 dark:shadow-none`}
           >
-            <span className={`mr-1 font-medium text-gray-600 dark:text-gray-400`}>Expense</span>
+            <span className={`font-medium text-gray-600 dark:text-gray-400`}>Expense</span>
             <Option state={expenseMonth} options={monthOptions} setState={setExpenseMonth} />
+
+            <Option state={expenseYear} options={yearOptions()} setState={setExpenseYear} />
             <h2 className={`text-3xl font-medium text-blue-700 dark:text-zinc-200`}>
-              {bdt(getExpenseForMonth(expenseMonth).reduce((acc, curr) => acc + curr.amount, 0))}
+              {bdt(
+                getExpenseForMonth(expenseMonth, expenseYear).reduce(
+                  (acc, curr) => acc + curr.amount,
+                  0
+                )
+              )}
             </h2>
           </div>
         </div>

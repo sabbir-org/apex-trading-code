@@ -84,7 +84,7 @@ const Template = ({ children, props }: Props) => {
     >
       <div
         ref={wraperRef}
-        className={`min-w-[450px] overscroll-contain rounded-lg border bg-white dark:bg-zinc-800 p-3 shadow-md shadow-gray-200 dark:shadow-none ${openModalId && style.wraper_show} ${isClosing && style.wraper_hide}`}
+        className={`min-w-[450px] overscroll-contain rounded-lg border bg-white p-3 shadow-md shadow-gray-200 dark:bg-zinc-800 dark:shadow-none ${openModalId && style.wraper_show} ${isClosing && style.wraper_hide}`}
         onMouseDown={(e) => e.stopPropagation()}
         style={{
           width: wraperDim.width,

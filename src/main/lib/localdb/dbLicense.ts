@@ -85,13 +85,6 @@ function verifier(key) {
         code: -2
       };
 
-    if (new Date(payload.expiry) < new Date())
-      return {
-        success: false,
-        message: "License expired",
-        code: -1
-      };
-
     return {
       success: true,
       message: "License valid",
